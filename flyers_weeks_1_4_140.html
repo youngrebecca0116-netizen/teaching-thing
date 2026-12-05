@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Flyers 每日闯关背词 · Weeks 1–4（140词）</title>
+  <style>
+    :root {
+      --bg: #fbf9f3;
+      --card: #ffffff;
+      --primary: #247a4d;
+      --primary-hover: #1c623d;
+      --primary-light: #e7f5ed;
+      --primary-border: #bfe3ce;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --sky: #0284c7;
+      --sky-light: #e0f2fe;
+      --coral: #e11d48;
+      --coral-light: #ffe4e6;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e7e2d5;
+      --radius: 20px;
+      --shadow: 0 4px 16px rgba(31, 41, 55, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 52px;
+      overflow-x: hidden;
+    }
+
+    /* 手机推送消息式撒花横幅 */
+    .push-banner {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 440px;
+      z-index: 9999;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(36, 122, 77, 0.25);
+      border-radius: 20px;
+      padding: 12px 15px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: top 0.45s cubic-bezier(0.22, 1.25, 0.36, 1);
+      cursor: pointer;
+    }
+    .push-banner.show {
+      top: max(12px, env(safe-area-inset-top));
+    }
+    .push-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #247a4d, #34a86b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(36, 122, 77, 0.28);
+    }
+    .push-body { flex: 1; min-width: 0; }
+    .push-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .push-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #14532d;
+      line-height: 1.35;
+    }
+    .push-sub {
+      font-size: 12px;
+      color: #374151;
+      margin-top: 1px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9990;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    /* 顶部栏 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #247a4d, #38a169);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(36, 122, 77, 0.22);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .brand small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .accent-toggle {
+      display: inline-flex;
+      background: #efeae0;
+      padding: 3px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+    .accent-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .accent-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .pocket-btn {
+      border: 1.5px solid #fcd34d;
+      background: var(--amber-light);
+      color: #92400e;
+      padding: 6px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 周次 + 天数导航 */
+    .nav-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .week-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .week-tab {
+      border: 1.5px solid var(--border);
+      background: #faf8f2;
+      border-radius: 12px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      transition: 0.15s;
+    }
+    .week-tab span {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .week-tab.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .day-pill {
+      position: relative;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 7px 2px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .day-pill .dp-num {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .day-pill .dp-sub {
+      display: block;
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(36, 122, 77, 0.25);
+    }
+    .day-pill.active .dp-num,
+    .day-pill.active .dp-sub {
+      color: #fff;
+    }
+    .day-pill.done::after {
+      content: "✓";
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 99px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #fff;
+    }
+    .day-header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* 4关自由切换胶囊 */
+    .stage-bar {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .stage-pill {
+      position: relative;
+      border: 1.5px solid var(--border);
+      background: #faf8f2;
+      border-radius: 14px;
+      padding: 9px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .stage-pill .sp-no {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .stage-pill .sp-txt {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+    .stage-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(36, 122, 77, 0.22);
+    }
+    .stage-pill.active .sp-no,
+    .stage-pill.active .sp-txt { color: #fff; }
+    .stage-pill.done {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+    .stage-pill.done.active {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .stage-pill.done::after {
+      content: "✓";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 99px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+    .stage-status {
+      margin-top: 9px;
+      background: #fef9ec;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #92400e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-status.all-done {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: #14532d;
+    }
+
+    /* 主内容卡片 */
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .badge-green { background: var(--primary-light); color: var(--primary); }
+    .badge-sky { background: var(--sky-light); color: var(--sky); }
+    .badge-amber { background: var(--amber-light); color: #b45309; }
+    .badge-coral { background: var(--coral-light); color: var(--coral); }
+
+    /* 短文区 */
+    .story-box {
+      background: #f6fbf8;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #1f2937;
+      margin-bottom: 12px;
+    }
+    .story-hl {
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      border-bottom: 2px solid #86efac;
+    }
+    .story-hl.selected {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-color: #14532d;
+    }
+
+    /* 单词卡片 */
+    .word-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .word-chip {
+      border: 1.5px solid var(--border);
+      background: #faf8f2;
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .word-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .word-chip.mastered {
+      border-color: #86efac;
+      background: #ecfdf5;
+      color: #15803d;
+    }
+    .word-chip.mastered.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .word-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .word-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: #111827;
+      line-height: 1.15;
+    }
+    .word-pos {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .colloc-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn-audio {
+      border: 1.5px solid #bae6fd;
+      background: var(--sky-light);
+      color: #0369a1;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-audio:active { transform: scale(0.97); }
+    .btn-audio.us {
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .ox-box {
+      background: #faf9f5;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .ox-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+    .ox-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .zh-reveal {
+      width: 100%;
+      border: 1.5px dashed #cbd5e1;
+      background: #f8fafc;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .zh-reveal.shown {
+      border-style: solid;
+      border-color: var(--primary-border);
+      background: #f0fdf4;
+      color: #14532d;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .tip-pill {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 12px;
+    }
+
+    /* 通用按钮 */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      min-width: 120px;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: center;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(36, 122, 77, 0.24);
+    }
+    .btn-soft {
+      background: #f3efe4;
+      color: #374151;
+    }
+    .btn-amber {
+      background: var(--amber-light);
+      color: #92400e;
+      border: 1.5px solid #fcd34d;
+    }
+    .btn-danger {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    /* 第2关：英英连线 */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .match-item {
+      border: 1.5px solid var(--border);
+      background: #faf8f2;
+      border-radius: 14px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .match-item.word-side {
+      justify-content: center;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .match-item.selected {
+      border-color: var(--sky);
+      background: var(--sky-light);
+      color: #0369a1;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18);
+    }
+    .match-item.matched {
+      border-color: #86efac;
+      background: #ecfdf5;
+      color: #15803d;
+      cursor: default;
+    }
+    .match-item.wrong {
+      border-color: var(--coral);
+      background: var(--coral-light);
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* 第3、4关：大号字母积木拼写 */
+    .spell-slots-wrap {
+      background: #faf8f2;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      margin: 12px 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 14px;
+      min-height: 68px;
+    }
+    .word-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+    }
+    .slot {
+      width: 34px;
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid #d6d0c0;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text);
+      transition: 0.15s;
+      cursor: pointer;
+    }
+    .slot.filled {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: #14532d;
+    }
+    .slot.fixed {
+      width: 20px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: default;
+    }
+    .slot.active-speak {
+      border-color: var(--amber);
+      background: var(--amber-light);
+      transform: scale(1.1);
+    }
+    .slot.ok {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .slot.bad {
+      border-color: var(--coral);
+      background: var(--coral-light);
+      color: var(--coral);
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .tile {
+      height: 52px;
+      border-radius: 14px;
+      border: 2px solid #d6d0c0;
+      border-bottom-width: 4px;
+      background: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      color: #1f2937;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.1s;
+    }
+    .tile:active { transform: translateY(2px); }
+    .tile.used {
+      opacity: 0.25;
+      pointer-events: none;
+      border-bottom-width: 2px;
+    }
+
+    /* 第4关：数字与序数词大号键盘 */
+    .num-display {
+      background: #faf8f2;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px;
+      margin: 12px 0;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #111827;
+    }
+    .num-display.empty {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+    .num-display.ok {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .num-display.bad {
+      border-color: var(--coral);
+      background: var(--coral-light);
+      color: var(--coral);
+    }
+    .numpad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .num-key {
+      height: 54px;
+      border-radius: 14px;
+      border: 2px solid #d6d0c0;
+      border-bottom-width: 4px;
+      background: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      color: #1f2937;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.1s;
+    }
+    .num-key:active { transform: translateY(2px); }
+    .num-key.fn {
+      font-size: 15px;
+      font-weight: 800;
+      background: #f3efe4;
+      color: #374151;
+    }
+    .suffix-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+    .suffix-key {
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid #bae6fd;
+      border-bottom-width: 4px;
+      background: var(--sky-light);
+      color: #0369a1;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .suffix-key.selected {
+      background: var(--primary);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+
+    .feedback-box {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .feedback-ok {
+      background: #ecfdf5;
+      border: 1.5px solid #86efac;
+      color: #14532d;
+    }
+    .feedback-bad {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      color: #9f1239;
+    }
+
+    .flash-banner {
+      background: #1f2937;
+      color: #fef3c7;
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    /* 战绩打卡卡 */
+    .summary-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3fbf6 100%);
+      border: 2px solid var(--primary);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(36, 122, 77, 0.12);
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .word-pills-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px 0 16px;
+    }
+    .word-pills-summary span {
+      background: var(--primary-light);
+      color: #14532d;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* 弹窗（顽固词 & 重置确认） */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 9000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-bg.center { align-items: center; padding: 16px; }
+    .modal-sheet {
+      background: var(--bg);
+      width: 100%;
+      max-width: 520px;
+      max-height: 78vh;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 18px 16px 26px;
+      overflow-y: auto;
+    }
+    .modal-dialog {
+      background: #fff;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+    }
+    .pocket-item {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-reset {
+      text-align: center;
+      margin-top: 18px;
+    }
+    .footer-reset button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- 手机推送式撒花横幅 -->
+<div class="push-banner" id="pushBanner" onclick="hidePushBanner()">
+  <div class="push-icon">🌱</div>
+  <div class="push-body">
+    <div class="push-meta">
+      <span>Flyers 每日闯关背词</span>
+      <span>刚刚</span>
+    </div>
+    <div class="push-title">🎉 今日 4 关全通关！Rebecca is the best! ✨</div>
+    <div class="push-sub" id="pushSub">太棒啦！所有闯关绿勾已点亮，点击收起</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- 顶部品牌 & 英美音切换 & 顽固词口袋 -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo">🌱</div>
+      <div>
+        <h1>Flyers 每日闯关背词</h1>
+        <small>Weeks 1–4 · 140 词精修版</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="accent-toggle" role="group" aria-label="发音切换">
+        <button class="accent-btn" id="btnUK" onclick="setAccent('UK')">🇬🇧 英</button>
+        <button class="accent-btn" id="btnUS" onclick="setAccent('US')">🇺🇸 美</button>
+      </div>
+      <button class="pocket-btn" onclick="openPocket()">🎒 <span id="pocketCount">0</span></button>
+    </div>
+  </div>
+
+  <!-- 周次 + 天数导航 -->
+  <div class="nav-card">
+    <div class="week-tabs" id="weekTabs"></div>
+    <div class="day-pills" id="dayPills"></div>
+    <div class="day-header-meta">
+      <span id="dayTitleLabel">Day 1 · 太空与剪刀</span>
+      <span id="overallProgressLabel">已通关 0 / 28 天</span>
+    </div>
+  </div>
+
+  <!-- 4关自由切换胶囊 -->
+  <div class="stage-bar">
+    <div class="stage-grid" id="stageGrid"></div>
+    <div class="stage-status" id="stageStatus"></div>
+  </div>
+
+  <!-- 动态主内容区 -->
+  <div id="mainStage"></div>
+
+  <div class="footer-reset">
+    <button onclick="openResetModal()">重置本日进度（老师测试用）</button>
+  </div>
+</div>
+
+<!-- 顽固词口袋弹窗 -->
+<div class="modal-bg" id="pocketModal" onclick="if(event.target===this) closePocket()">
+  <div class="modal-sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:17px;">🎒 顽固词小口袋</strong>
+      <button class="btn-soft" style="border:none;border-radius:10px;padding:6px 12px;font-weight:800;cursor:pointer;" onclick="closePocket()">关闭</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);">拼错的词会自动收进这里，在接下来几天的「③ 拼写积木」里优先安排复习。</p>
+    <div id="pocketList"></div>
+  </div>
+</div>
+
+<!-- 自定义重置确认弹窗（不使用 confirm） -->
+<div class="modal-bg center" id="resetModal" onclick="if(event.target===this) closeResetModal()">
+  <div class="modal-dialog">
+    <div style="font-size:32px;margin-bottom:6px;">🔄</div>
+    <h3 style="margin:0 0 6px;font-size:17px;" id="resetModalTitle">重置本日进度？</h3>
+    <p style="margin:0 0 16px;font-size:13px;color:var(--muted);">只会清空当天的 4 关打卡记录，不会影响其他天数和顽固词口袋。</p>
+    <div class="btn-row">
+      <button class="btn btn-soft" onclick="closeResetModal()">取消</button>
+      <button class="btn btn-danger" onclick="confirmResetDay()">确认重置</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DAYS = [{"day": 1, "week": 1, "theme": "太空与剪刀", "story": "An **astronaut** needs to **look after** her tools in space. She **already** has a pair of **scissors**, and **actually**, she uses them to open food bags!", "words": [{"word": "astronaut", "pos": "n", "collocation": "", "oxDef": "a person who is trained to travel and work in a spacecraft in space", "clue": "This person travels into space in a rocket and sometimes walks on the moon.", "zh": "宇航员", "tip": "前面用冠词 an（an astronaut）；注意结尾是 -naut", "distractors": ["e", "m"]}, {"word": "scissors", "pos": "n", "collocation": "a pair of scissors", "oxDef": "a tool with two sharp blades joined together, used for cutting paper or cloth", "clue": "You use these sharp things to cut paper, card, or hair.", "zh": "剪刀", "tip": "永远是复数形式，结尾必须带 s；注意开头 sc-", "distractors": ["e", "z"]}, {"word": "already", "pos": "adv", "collocation": "", "oxDef": "before now, or before a particular time in the past", "clue": "This word means something happened earlier than now or sooner than expected.", "zh": "已经", "tip": "开头只有一个 l（al + ready），不是 allready", "distractors": ["l", "i"]}, {"word": "look after", "pos": "v", "collocation": "look after a pet", "oxDef": "to take care of someone or something and keep them safe and well", "clue": "You do this when you feed a pet or help take care of a younger child.", "zh": "照顾，照料", "tip": "固定短语动词，不要和 look for（寻找）混淆", "distractors": ["e", "s"]}, {"word": "actually", "pos": "adv", "collocation": "", "oxDef": "used to say what is really true, especially when it is surprising", "clue": "You use this word to tell someone what is really true.", "zh": "事实上，其实", "tip": "中间是双 l（a-c-t-u-a-l-l-y），别漏写 u", "distractors": ["e", "i"]}], "bonus": {"type": "name", "label": "听音拼出人名（剑三听力 Part 2 必考）", "answer": "Michael", "speakWord": "Michael", "spellLetters": ["M", "i", "c", "h", "a", "e", "l"], "tip": "人名首字母必须大写！易错点：中间是 ae（不是 ea）", "distractors": ["o", "u"]}}, {"day": 2, "week": 1, "theme": "救护车与药店", "story": "An **ambulance** drove quickly past the **chemist** this morning. **Perhaps** Dad forgot to post the **envelope**, so please **make sure** it is in his bag!", "words": [{"word": "ambulance", "pos": "n", "collocation": "call an ambulance", "oxDef": "a special vehicle that takes sick or injured people quickly to hospital", "clue": "This vehicle has a loud siren and takes ill or hurt people to hospital.", "zh": "救护车", "tip": "前面用冠词 an（an ambulance）；结尾是 -ance", "distractors": ["e", "o"]}, {"word": "chemist", "pos": "n", "collocation": "at the chemist's", "oxDef": "a shop where you can buy medicine, soap, and toothpaste, or the person who works there", "clue": "You go to this shop when you need to buy medicine or toothpaste.", "zh": "药店；药剂师", "tip": "开头 ch 发 /k/（不是 /tʃ/），表示“去药店”常加 's", "distractors": ["k", "a"]}, {"word": "envelope", "pos": "n", "collocation": "", "oxDef": "a flat paper cover that you put a letter inside before posting it", "clue": "You put a letter or birthday card inside this paper pocket before you send it.", "zh": "信封", "tip": "前面用冠词 an；结尾有不发音的 e（e-n-v-e-l-o-p-e）", "distractors": ["a", "i"]}, {"word": "perhaps", "pos": "adv", "collocation": "", "oxDef": "possibly, or maybe, when you are not completely sure", "clue": "You use this word when you think something might happen, but you are not sure.", "zh": "也许，可能", "tip": "注意中间是 h-a-p-s，结尾有 s（p-e-r-h-a-p-s）", "distractors": ["i", "t"]}, {"word": "make sure", "pos": "v", "collocation": "make sure you check", "oxDef": "to check something carefully so that you are completely certain about it", "clue": "You do this when you check your bag carefully so you do not forget your homework.", "zh": "确保，务必", "tip": "由 make 和 sure 两个词组成，中间有空格", "distractors": ["c", "o"]}], "bonus": {"type": "ordinal", "label": "听音拼出序数词：21st", "answer": "twenty-first", "speakWord": "twenty-first", "spellLetters": ["t", "w", "e", "n", "t", "y", "-", "f", "i", "r", "s", "t"], "tip": "21st–31st 序数词中间必须有连字符 -（twenty-first）", "distractors": ["u", "a"]}}, {"day": 3, "week": 1, "theme": "比赛与旅行箱", "story": "Ben packed his toy **dinosaur** inside his big **suitcase**. He wanted to **decide** which painting to show in the art **competition** **during** the holidays.", "words": [{"word": "competition", "pos": "n", "collocation": "enter a competition", "oxDef": "an event in which people try to win a prize by being the best", "clue": "People enter this event to try to win a prize for sport, art, or music.", "zh": "比赛，竞赛", "tip": "长词拆三段记：com + pe + tition，别把 pe 写成 pa", "distractors": ["a", "s"]}, {"word": "suitcase", "pos": "n", "collocation": "pack a suitcase", "oxDef": "a large case with a handle that you use to carry clothes when you travel", "clue": "You put your clothes and shoes inside this large bag when you go on holiday.", "zh": "手提箱，行李箱", "tip": "合成词 suit + case，中间不加空格", "distractors": ["o", "k"]}, {"word": "dinosaur", "pos": "n", "collocation": "", "oxDef": "a very large animal that lived millions of years ago and is now extinct", "clue": "This huge animal lived on Earth millions of years ago, and you can see its bones in a museum.", "zh": "恐龙", "tip": "结尾是 -saur（d-i-n-o-s-a-u-r），易漏写 u", "distractors": ["e", "w"]}, {"word": "decide", "pos": "v", "collocation": "", "oxDef": "to think carefully and choose what you are going to do", "clue": "You do this when you look at a menu and choose what you want to eat.", "zh": "决定", "tip": "d-e-c-i-d-e，注意中间是 c 不是 s", "distractors": ["s", "a"]}, {"word": "during", "pos": "prep", "collocation": "during the holidays", "oxDef": "throughout the whole time of an event, or at some point inside that time", "clue": "This word tells you that something happened inside a period of time, like a lesson or summer.", "zh": "在……期间", "tip": "介词，后面直接跟名词，不跟完整句子", "distractors": ["o", "e"]}], "bonus": {"type": "surname", "label": "听音拼出高频姓氏（Surname 考场真题）", "answer": "Parker", "speakWord": "Parker", "spellLetters": ["P", "a", "r", "k", "e", "r"], "tip": "姓氏首字母必须大写！注意开头爆破音 P 和中间 ar", "distractors": ["b", "o"]}}, {"day": 4, "week": 1, "theme": "博物馆一日游", "story": "Check the **calendar** so you **remember** our trip to the **museum**! Take an **umbrella** **while** the clouds still look grey.", "words": [{"word": "museum", "pos": "n", "collocation": "visit a museum", "oxDef": "a building where old, famous, or interesting objects are kept for people to look at", "clue": "You can visit this building to see old art, history, and dinosaur bones.", "zh": "博物馆", "tip": "结尾是 -eum（m-u-s-e-u-m），注意 e 在 u 前", "distractors": ["a", "o"]}, {"word": "calendar", "pos": "n", "collocation": "", "oxDef": "a chart or set of pages that shows all the days, weeks, and months of a year", "clue": "You look at this on a wall or desk to check the date and months of the year.", "zh": "日历", "tip": "高频拼写坑：结尾是 -ar（不是 -er）", "distractors": ["e", "o"]}, {"word": "umbrella", "pos": "n", "collocation": "", "oxDef": "a folding cover on a stick that you hold above your head to keep off rain or sun", "clue": "You open this and hold it over your head when it starts to rain.", "zh": "雨伞", "tip": "前面用冠词 an（an umbrella）；中间双 l", "distractors": ["o", "n"]}, {"word": "remember", "pos": "v", "collocation": "", "oxDef": "to keep something in your mind and not forget it", "clue": "You do this when you keep a friend's birthday or a new word in your mind.", "zh": "记得，记住", "tip": "拆成 re + mem + ber，中间有两个 m", "distractors": ["n", "a"]}, {"word": "while", "pos": "conj", "collocation": "", "oxDef": "during the same time that something else is happening", "clue": "You use this joining word when two things are happening at the same time.", "zh": "当……的时候", "tip": "注意开头 wh-，结尾有不发音的 e", "distractors": ["y", "a"]}], "bonus": {"type": "number", "label": "听音拼出数字：105", "answer": "one hundred and five", "speakWord": "one hundred and five", "spellLetters": ["o", "n", "e", " ", "h", "u", "n", "d", "r", "e", "d", " ", "a", "n", "d", " ", "f", "i", "v", "e"], "tip": "英式数字读法在 hundred 后面保留 and", "distractors": ["s", "t"]}}, {"day": 5, "week": 1, "theme": "高速修车记", "story": "Dad stopped near the **motorway** because one **tyre** was flat. A kind **mechanic** came to **repair** it quickly, so we got home **without** being late!", "words": [{"word": "mechanic", "pos": "n", "collocation": "", "oxDef": "a person whose job is to repair cars, buses, and other machines", "clue": "This person works in a garage and fixes broken cars and engines.", "zh": "机械师，修车工", "tip": "中间 ch 发 /k/（m-e-c-h-a-n-i-c）", "distractors": ["k", "o"]}, {"word": "tyre", "pos": "n", "collocation": "a flat tyre", "oxDef": "a thick rubber ring that fits around the outside of a wheel on a car or bicycle", "clue": "This round black rubber ring goes around the wheel of a car or bike.", "zh": "轮胎", "tip": "剑桥英式拼作 tyre，美式拼作 tire", "distractors": ["i", "a"]}, {"word": "motorway", "pos": "n", "collocation": "on the motorway", "oxDef": "a very wide road where cars and lorries can travel fast for long distances", "clue": "Cars and big trucks drive very fast along this wide road between cities.", "zh": "高速公路", "tip": "合成词 motor + way，中间全是 o 没有 e", "distractors": ["e", "u"]}, {"word": "repair", "pos": "v", "collocation": "", "oxDef": "to mend or fix something that is broken or damaged", "clue": "You do this when you fix a broken toy, bike, or car.", "zh": "修理", "tip": "re + pair（一对的 pair），很好记", "distractors": ["e", "o"]}, {"word": "without", "pos": "prep", "collocation": "", "oxDef": "not having, using, or doing something", "clue": "You use this word when you do something and do not have a thing you normally use.", "zh": "没有，不带", "tip": "合成词 with + out，中间不加空格", "distractors": ["e", "a"]}], "bonus": {"type": "name", "label": "听音拼出人名（剑三听力 Part 2 必考）", "answer": "Helen", "speakWord": "Helen", "spellLetters": ["H", "e", "l", "e", "n"], "tip": "人名首字母大写！两个元音都是 e（H-e-l-e-n）", "distractors": ["a", "i"]}}, {"day": 6, "week": 1, "theme": "沙漠露营夜", "story": "We saw **several** tall **camel**s walking across the hot **desert**. At night it gets cold, so **prepare** warm **pyjamas** before you sleep!", "words": [{"word": "camel", "pos": "n", "collocation": "", "oxDef": "a large desert animal with a long neck and one or two humps on its back", "clue": "This big animal lives in hot sandy places and can walk for days without water.", "zh": "骆驼", "tip": "结尾是 -el（c-a-m-e-l），不是 -le", "distractors": ["o", "u"]}, {"word": "desert", "pos": "n", "collocation": "in the desert", "oxDef": "a very large, dry area of land covered with sand or rocks where very little rain falls", "clue": "This hot, dry place is covered in sand and almost nothing grows there.", "zh": "沙漠", "tip": "超级易错：沙漠只有 1 个 s（dessert 两个 s 是甜点！）", "distractors": ["s", "a"]}, {"word": "pyjamas", "pos": "n", "collocation": "a pair of pyjamas", "oxDef": "a loose jacket and trousers that people wear in bed", "clue": "You put these comfortable clothes on when it is time to go to bed.", "zh": "睡衣", "tip": "英式拼 pyjamas，美式 pajamas；常用复数带 s", "distractors": ["i", "e"]}, {"word": "prepare", "pos": "v", "collocation": "prepare for", "oxDef": "to make something or yourself ready for something that is going to happen", "clue": "You do this when you get your books, food, or clothes ready before a trip.", "zh": "准备", "tip": "pre + pare，注意中间是 a-r-e", "distractors": ["i", "o"]}, {"word": "several", "pos": "adj", "collocation": "", "oxDef": "more than two, but not a very large number", "clue": "This word means more than two things, like three, four, or five.", "zh": "几个，若干", "tip": "s-e-v-e-r-a-l，中间别漏掉第二个 e", "distractors": ["i", "o"]}], "bonus": {"type": "ordinal", "label": "听音拼出序数词：5th", "answer": "fifth", "speakWord": "fifth", "spellLetters": ["f", "i", "f", "t", "h"], "tip": "高频拼写坑：five 变序数词要把 ve 改 f 再加 th（fifth）", "distractors": ["v", "e"]}}, {"day": 7, "week": 1, "theme": "体育场夺冠", "story": "The **volleyball** match at the new **stadium** was **still** close in the last minute. Our team won first **prize**, and everyone felt so **excited**!", "words": [{"word": "volleyball", "pos": "n", "collocation": "play volleyball", "oxDef": "a game in which two teams hit a large ball over a high net with their hands", "clue": "In this sport, two teams hit a ball over a high net without letting it touch the ground.", "zh": "排球", "tip": "中间双 l + ey + ball（v-o-l-l-e-y-b-a-l-l）", "distractors": ["i", "u"]}, {"word": "stadium", "pos": "n", "collocation": "at the stadium", "oxDef": "a very large sports ground with rows of seats all around it for people to watch", "clue": "Thousands of people sit in this huge place to watch football matches or big races.", "zh": "体育场", "tip": "结尾是 -ium（s-t-a-d-i-u-m）", "distractors": ["e", "o"]}, {"word": "prize", "pos": "n", "collocation": "win a prize", "oxDef": "something valuable or special given to the winner of a competition or game", "clue": "You can win this cup, medal, or gift if you are the best in a competition.", "zh": "奖品，奖项", "tip": "注意是 z（prize 奖品），别和 price（价格）混淆", "distractors": ["c", "s"]}, {"word": "excited", "pos": "adj", "collocation": "feel excited", "oxDef": "feeling very happy and full of energy about something good that is happening", "clue": "You feel like this on the morning of your birthday or before a fun holiday.", "zh": "兴奋的，激动的", "tip": "形容人的感受用 -ed（excited）；注意开头 exc-", "distractors": ["s", "a"]}, {"word": "still", "pos": "adv", "collocation": "", "oxDef": "continuing to happen or be true up to now", "clue": "You use this word when something started earlier and has not stopped yet.", "zh": "仍然，还", "tip": "结尾双 l（s-t-i-l-l）", "distractors": ["e", "a"]}], "bonus": {"type": "surname", "label": "听音拼出高频姓氏（Surname 考场真题）", "answer": "Turner", "speakWord": "Turner", "spellLetters": ["T", "u", "r", "n", "e", "r"], "tip": "姓氏首字母大写！拆成 Turn + er，注意 ur 组合", "distractors": ["a", "o"]}}, {"day": 8, "week": 2, "theme": "洞穴探险", "story": "We took a bright **torch** to **explore** the **dark** **cave** by the sea. **Suddenly**, a little bat flew right past our heads!", "words": [{"word": "cave", "pos": "n", "collocation": "", "oxDef": "a large natural hole in the side of a hill or under the ground", "clue": "You can walk inside this dark hole in a mountain or cliff.", "zh": "洞穴", "tip": "注意元音 a-e 发 /eɪ/", "distractors": ["o", "s"]}, {"word": "torch", "pos": "n", "collocation": "", "oxDef": "a small electric light that you carry in your hand", "clue": "You switch this on to see in the dark at night.", "zh": "手电筒", "tip": "剑桥英式用 torch，美式拼 flashlight", "distractors": ["a", "s"]}, {"word": "explore", "pos": "v", "collocation": "", "oxDef": "to travel around a new place to find out what is there", "clue": "You do this when you walk around a new place to see what you can find.", "zh": "探索", "tip": "结尾有不发音的 e（e-x-p-l-o-r-e）", "distractors": ["a", "u"]}, {"word": "dark", "pos": "adj", "collocation": "get dark", "oxDef": "with little or no light", "clue": "A room is like this at night when you turn off all the lights.", "zh": "黑暗的", "tip": "注意 ar 组合，结尾是 k 不是 ck", "distractors": ["c", "e"]}, {"word": "suddenly", "pos": "adv", "collocation": "", "oxDef": "quickly and when you do not expect it", "clue": "This word means something happens very fast and surprises you.", "zh": "突然地", "tip": "中间是双 d（s-u-d-d-e-n-l-y）", "distractors": ["a", "i"]}], "bonus": {"type": "name", "label": "听音拼出人名（剑三听力 Part 2 必考）", "answer": "George", "speakWord": "George", "spellLetters": ["G", "e", "o", "r", "g", "e"], "tip": "人名首字母大写！注意中间 eo 组合和结尾不发音的 e", "distractors": ["a", "j"]}}, {"day": 9, "week": 2, "theme": "寄明信片", "story": "Mum bought a **stamp** at the **post office** to send a **postcard** to Grandma. We hope it will **arrive** **soon**!", "words": [{"word": "postcard", "pos": "n", "collocation": "send a postcard", "oxDef": "a card with a picture on one side that you send by post", "clue": "You write a short message on this holiday card and send it to a friend.", "zh": "明信片", "tip": "合成词 post + card，中间不加空格", "distractors": ["e", "u"]}, {"word": "stamp", "pos": "n", "collocation": "", "oxDef": "a small piece of paper that you stick on a letter before you post it", "clue": "You put this small paper square on an envelope before you post it.", "zh": "邮票", "tip": "复数直接加 s（stamps）", "distractors": ["e", "n"]}, {"word": "post office", "pos": "n", "collocation": "at the post office", "oxDef": "a building where you can buy stamps and send letters", "clue": "You go to this place to buy stamps or send a heavy parcel.", "zh": "邮局", "tip": "两个词中间有空格；office 中间是双 f", "distractors": ["a", "u"]}, {"word": "arrive", "pos": "v", "collocation": "arrive at / in", "oxDef": "to reach the place you are travelling to", "clue": "You do this when your train or plane gets to the city.", "zh": "到达", "tip": "中间是双 r（a-r-r-i-v-e）", "distractors": ["o", "l"]}, {"word": "soon", "pos": "adv", "collocation": "", "oxDef": "in a short time from now", "clue": "This word means something will happen in a few minutes or days.", "zh": "很快，不久", "tip": "中间是双 o（s-o-o-n）", "distractors": ["u", "e"]}], "bonus": {"type": "ordinal", "label": "听音拼出序数词：12th", "answer": "twelfth", "speakWord": "twelfth", "spellLetters": ["t", "w", "e", "l", "f", "t", "h"], "tip": "重点坑：twelve 变序数词要把 ve 改成 f 再加 th（twelfth）", "distractors": ["v", "a"]}}, {"day": 10, "week": 2, "theme": "周末烘焙", "story": "Mix the **flour** and **butter** well, then put the cake in the hot **oven**. It smells **delicious**, and there is **enough** for everyone!", "words": [{"word": "flour", "pos": "n", "collocation": "", "oxDef": "a fine white or brown powder made from grain, used for making bread and cakes", "clue": "Bakers use this white powder to make bread, pizza, and cakes.", "zh": "面粉", "tip": "和 flower 同音，注意面粉拼成 f-l-o-u-r", "distractors": ["w", "e"]}, {"word": "butter", "pos": "n", "collocation": "", "oxDef": "a soft yellow food made from cream that you spread on bread", "clue": "You put this yellow food on warm toast or use it in baking.", "zh": "黄油", "tip": "中间双 t，不可数名词不加 s", "distractors": ["a", "o"]}, {"word": "oven", "pos": "n", "collocation": "in the oven", "oxDef": "the inside part of a cooker where you bake or roast food", "clue": "You put a cake or a pizza inside this hot box to cook it.", "zh": "烤箱", "tip": "开头是 o 不是 u（o-v-e-n），冠词用 an", "distractors": ["u", "a"]}, {"word": "delicious", "pos": "adj", "collocation": "", "oxDef": "having a very pleasant taste or smell", "clue": "You use this word when food tastes really good.", "zh": "美味的", "tip": "结尾是 -cious（d-e-l-i-c-i-o-u-s）", "distractors": ["t", "a"]}, {"word": "enough", "pos": "adj/pron", "collocation": "", "oxDef": "as much or as many as you need", "clue": "This word means you have all that you need and do not want more.", "zh": "足够的", "tip": "结尾 ough 发 /ʌf/，极易拼错（e-n-o-u-g-h）", "distractors": ["f", "a"]}], "bonus": {"type": "surname", "label": "听音拼出高频姓氏（Surname 考场真题）", "answer": "Baker", "speakWord": "Baker", "spellLetters": ["B", "a", "k", "e", "r"], "tip": "姓氏首字母大写！a 发字母本身音 /eɪ/", "distractors": ["c", "o"]}}, {"day": 11, "week": 2, "theme": "奇妙的动物", "story": "An **octopus** has three hearts, and a **tortoise** can live for a hundred years! Can you **believe** how **unusual** each **creature** is?", "words": [{"word": "octopus", "pos": "n", "collocation": "", "oxDef": "a sea animal with a soft body and eight long arms", "clue": "This sea animal has eight long arms and lives in the ocean.", "zh": "章鱼", "tip": "开头用冠词 an（an octopus）；注意两个 o 和一个 u", "distractors": ["a", "e"]}, {"word": "tortoise", "pos": "n", "collocation": "", "oxDef": "a slow land animal with a hard shell on its back", "clue": "This slow animal carries a hard shell on its back and walks on land.", "zh": "陆龟", "tip": "结尾是 -oise（t-o-r-t-o-i-s-e），极易漏写 i", "distractors": ["u", "a"]}, {"word": "creature", "pos": "n", "collocation": "", "oxDef": "any living animal, bird, fish, or insect", "clue": "This word means any living animal, big or small.", "zh": "生物，动物", "tip": "开头 ea + 结尾 -ture（c-r-e-a-t-u-r-e）", "distractors": ["i", "o"]}, {"word": "unusual", "pos": "adj", "collocation": "", "oxDef": "different from what is normal or expected", "clue": "Something is like this when you do not see it very often.", "zh": "不寻常的", "tip": "un + usual，注意中间是 s-u-a-l", "distractors": ["e", "o"]}, {"word": "believe", "pos": "v", "collocation": "", "oxDef": "to feel sure that something is true", "clue": "You do this when you think someone's story is really true.", "zh": "相信", "tip": "经典拼写坑：i 在 e 前（b-e-l-i-e-v-e）", "distractors": ["a", "u"]}], "bonus": {"type": "number", "label": "听音拼出数字：305", "answer": "three hundred and five", "speakWord": "three hundred and five", "spellLetters": ["t", "h", "r", "e", "e", " ", "h", "u", "n", "d", "r", "e", "d", " ", "a", "n", "d", " ", "f", "i", "v", "e"], "tip": "英式读法百位与个位之间保留 and", "distractors": ["o", "s"]}}, {"day": 12, "week": 2, "theme": "校园音乐会", "story": "Emma played the **violin** on the **stage** during the school **concert**. Her music was **excellent**, and all her friends clapped **together**.", "words": [{"word": "violin", "pos": "n", "collocation": "play the violin", "oxDef": "a wooden musical instrument with four strings that you hold under your chin", "clue": "You hold this wooden instrument on your shoulder to play music.", "zh": "小提琴", "tip": "乐器前习惯加 the；注意 i-o-l-i-n", "distractors": ["e", "a"]}, {"word": "concert", "pos": "n", "collocation": "", "oxDef": "a show where people play music or sing for an audience", "clue": "You buy a ticket to go to this event and listen to musicians play.", "zh": "音乐会", "tip": "第二个音节是 cert 不是 sert", "distractors": ["s", "a"]}, {"word": "stage", "pos": "n", "collocation": "on the stage", "oxDef": "the raised floor in a theatre where actors or musicians perform", "clue": "Actors and singers stand on this high part of a theatre.", "zh": "舞台", "tip": "注意结尾 ge 发 /dʒ/", "distractors": ["j", "i"]}, {"word": "excellent", "pos": "adj", "collocation": "", "oxDef": "extremely good", "clue": "This word means something is much better than just good.", "zh": "极好的", "tip": "c 后面双 l（e-x-c-e-l-l-e-n-t）", "distractors": ["a", "s"]}, {"word": "together", "pos": "adv", "collocation": "", "oxDef": "with each other", "clue": "You do something like this when you do it with your friends or family.", "zh": "一起", "tip": "拆成 to + get + her 秒记", "distractors": ["a", "u"]}], "bonus": {"type": "name", "label": "听音拼出人名（剑三听力 Part 2 必考）", "answer": "Sophia", "speakWord": "Sophia", "spellLetters": ["S", "o", "p", "h", "i", "a"], "tip": "人名首字母大写！中间 ph 发 /f/，不是 f", "distractors": ["f", "e"]}}, {"day": 13, "week": 2, "theme": "勇敢的消防员", "story": "The **fire fighter** put on his **uniform** and jumped into the **fire engine**. They had to **hurry** to **save** a kitten from the burning house.", "words": [{"word": "fire fighter", "pos": "n", "collocation": "", "oxDef": "a person whose job is to stop fires and rescue people", "clue": "This brave person wears a helmet and stops dangerous fires.", "zh": "消防员", "tip": "词表写作分开两词，注意 gh 不发音", "distractors": ["a", "o"]}, {"word": "fire engine", "pos": "n", "collocation": "", "oxDef": "a large red vehicle that carries firefighters and water to a fire", "clue": "This big red truck rings a loud bell when it rushes to a fire.", "zh": "消防车", "tip": "剑桥英式用 fire engine，美式为 fire truck", "distractors": ["a", "o"]}, {"word": "uniform", "pos": "n", "collocation": "wear a uniform", "oxDef": "special clothes worn by all the people in a school or job", "clue": "Police officers, nurses, and many students wear these same clothes.", "zh": "制服，校服", "tip": "虽以 u 开头但发 /juː/，冠词用 a（a uniform）", "distractors": ["e", "a"]}, {"word": "hurry", "pos": "v", "collocation": "hurry up", "oxDef": "to move or do something very quickly", "clue": "You do this when you are late for school and need to run.", "zh": "匆忙，赶快", "tip": "中间双 r，以 y 结尾（h-u-r-r-y）", "distractors": ["o", "e"]}, {"word": "save", "pos": "v", "collocation": "", "oxDef": "to keep someone or something safe from danger, or to keep money for later", "clue": "You do this when you rescue someone from danger or keep money in a bank.", "zh": "拯救；存钱", "tip": "注意 a-e 发 /eɪ/", "distractors": ["f", "i"]}], "bonus": {"type": "ordinal", "label": "听音拼出序数词：20th", "answer": "twentieth", "speakWord": "twentieth", "spellLetters": ["t", "w", "e", "n", "t", "i", "e", "t", "h"], "tip": "重点坑：twenty 变 y 为 ie 再加 th（twentieth）", "distractors": ["y", "a"]}}, {"day": 14, "week": 2, "theme": "校园新学期", "story": "I checked my **timetable** and saw we had **geography** first. Our teacher said a good **dictionary** is **important** to **improve** our English.", "words": [{"word": "geography", "pos": "n", "collocation": "", "oxDef": "the study of the Earth's countries, rivers, mountains, and weather", "clue": "In this school subject, you look at maps and learn about different countries.", "zh": "地理", "tip": "eo + ph 组合（g-e-o-g-r-a-p-h-y）", "distractors": ["f", "i"]}, {"word": "dictionary", "pos": "n", "collocation": "look up in a dictionary", "oxDef": "a book that lists words in alphabetical order and explains their meanings", "clue": "You look in this book when you do not know what a word means.", "zh": "词典", "tip": "中间是 tion，结尾是 -ary（d-i-c-t-i-o-n-a-r-y）", "distractors": ["e", "s"]}, {"word": "timetable", "pos": "n", "collocation": "", "oxDef": "a list showing the times of lessons, buses, or trains", "clue": "You look at this chart to see which lesson or train comes next.", "zh": "课程表，时刻表", "tip": "合成词 time + table，不加空格", "distractors": ["o", "s"]}, {"word": "important", "pos": "adj", "collocation": "", "oxDef": "having great value or needing careful attention", "clue": "Something is like this when you really must not forget it.", "zh": "重要的", "tip": "结尾是 -ant 不是 -ent（i-m-p-o-r-t-a-n-t）", "distractors": ["e", "u"]}, {"word": "improve", "pos": "v", "collocation": "", "oxDef": "to become better, or to make something better", "clue": "You do this when you practise every day and get better at a skill.", "zh": "提高，改善", "tip": "中间是 o 发 /uː/，结尾有 e", "distractors": ["u", "a"]}], "bonus": {"type": "surname", "label": "听音拼出高频姓氏（Surname 考场真题）", "answer": "Miller", "speakWord": "Miller", "spellLetters": ["M", "i", "l", "l", "e", "r"], "tip": "姓氏首字母大写！中间双 l（M-i-l-l-e-r）", "distractors": ["a", "o"]}}, {"day": 15, "week": 3, "theme": "森林露营", "story": "We packed our **rucksack** and put up a green **tent** under the trees. A huge **insect** looked **frightening**, so we checked it could not get **anywhere** inside!", "words": [{"word": "tent", "pos": "n", "collocation": "put up a tent", "oxDef": "a shelter made of cloth and poles that you sleep in when camping", "clue": "You sleep inside this cloth house when you go camping in the countryside.", "zh": "帐篷", "tip": "拼写简短，注意别和 ten 漏了结尾的 t", "distractors": ["a", "d"]}, {"word": "rucksack", "pos": "n", "collocation": "", "oxDef": "a large bag that you carry on your back", "clue": "You carry your clothes and water in this bag on your back when hiking.", "zh": "背包", "tip": "剑桥英式用 rucksack，美式为 backpack", "distractors": ["o", "e"]}, {"word": "insect", "pos": "n", "collocation": "", "oxDef": "a very small animal with six legs and often wings", "clue": "An ant, a bee, or a butterfly is this kind of tiny animal with six legs.", "zh": "昆虫", "tip": "前面用冠词 an（an insect）", "distractors": ["a", "k"]}, {"word": "frightening", "pos": "adj", "collocation": "", "oxDef": "making you feel afraid", "clue": "A scary film or a loud thunder storm can feel like this.", "zh": "令人害怕的", "tip": "含不发音的 gh（f-r-i-g-h-t-e-n-i-n-g）", "distractors": ["a", "o"]}, {"word": "anywhere", "pos": "adv", "collocation": "", "oxDef": "in, at, or to any place, often used in questions and negatives", "clue": "You use this word in questions when you ask if something is in any place.", "zh": "任何地方", "tip": "合成词 any + where，常用于否定和疑问句", "distractors": ["o", "i"]}], "bonus": {"type": "number", "label": "听音拼出数字：480", "answer": "four hundred and eighty", "speakWord": "four hundred and eighty", "spellLetters": ["f", "o", "u", "r", " ", "h", "u", "n", "d", "r", "e", "d", " ", "a", "n", "d", " ", "e", "i", "g", "h", "t", "y"], "tip": "注意 eighty 只有一个 t（不是 eightty）", "distractors": ["o", "s"]}}, {"day": 16, "week": 3, "theme": "校报小记者", "story": "A **journalist** and a **photographer** came to our school for the city **newspaper**. They asked me to **explain** our robot project, **instead** of just taking photos.", "words": [{"word": "journalist", "pos": "n", "collocation": "", "oxDef": "a person whose job is to write news stories for newspapers, TV, or websites", "clue": "This person asks people questions and writes stories for the news.", "zh": "记者", "tip": "开头 our 发 /ɜː/（j-o-u-r-n-a-l-i-s-t）", "distractors": ["e", "g"]}, {"word": "newspaper", "pos": "n", "collocation": "", "oxDef": "large folded sheets of paper printed with news and pictures", "clue": "People read this every morning to find out what happened in the world.", "zh": "报纸", "tip": "合成词 news + paper，中间不加空格", "distractors": ["o", "u"]}, {"word": "photographer", "pos": "n", "collocation": "", "oxDef": "a person whose job is taking photographs", "clue": "This person uses a camera to take pictures for magazines or weddings.", "zh": "摄影师", "tip": "含两个 ph（p-h-o-t-o-g-r-a-p-h-e-r）", "distractors": ["f", "i"]}, {"word": "explain", "pos": "v", "collocation": "", "oxDef": "to make something clear and easy to understand", "clue": "A teacher does this when a student does not understand a maths question.", "zh": "解释", "tip": "结尾是 ain（e-x-p-l-a-i-n）", "distractors": ["o", "y"]}, {"word": "instead", "pos": "adv", "collocation": "instead of", "oxDef": "in place of someone or something else", "clue": "You use this word when you choose one thing in place of another.", "zh": "代替，反而", "tip": "ea 发短音 /e/（i-n-s-t-e-a-d）", "distractors": ["o", "u"]}], "bonus": {"type": "name", "label": "听音拼出人名（剑三听力 Part 2 必考）", "answer": "William", "speakWord": "William", "spellLetters": ["W", "i", "l", "l", "i", "a", "m"], "tip": "人名首字母大写！中间双 l，结尾是 -iam", "distractors": ["e", "n"]}}, {"day": 17, "week": 3, "theme": "下雪的日子", "story": "After a **foggy** morning, a big snow **storm** arrived! We rode our **sledge** and built a huge **snowman** **until** it was time for dinner.", "words": [{"word": "storm", "pos": "n", "collocation": "", "oxDef": "very bad weather with strong winds and heavy rain or snow", "clue": "When this bad weather comes, the wind blows hard and lightning may flash.", "zh": "暴风雨/雪", "tip": "注意 or 组合（s-t-o-r-m）", "distractors": ["a", "e"]}, {"word": "foggy", "pos": "adj", "collocation": "", "oxDef": "full of thick cloud close to the ground so it is hard to see", "clue": "Drivers must go slowly when the weather is like this and they cannot see far.", "zh": "有雾的", "tip": "fog 双写 g 再加 y（f-o-g-g-y）", "distractors": ["a", "e"]}, {"word": "sledge", "pos": "n", "collocation": "", "oxDef": "a vehicle without wheels used for sliding over snow", "clue": "Children sit on this to slide quickly down a snowy hill.", "zh": "雪橇", "tip": "结尾是 -dge（s-l-e-d-g-e）", "distractors": ["j", "i"]}, {"word": "snowman", "pos": "n", "collocation": "build a snowman", "oxDef": "a figure of a person made out of snow", "clue": "Children make this white figure with a carrot nose in winter.", "zh": "雪人", "tip": "合成词 snow + man，复数是 snowmen", "distractors": ["e", "u"]}, {"word": "until", "pos": "prep", "collocation": "", "oxDef": "up to a certain time or point", "clue": "This word means you keep doing something up to a certain time.", "zh": "直到……为止", "tip": "结尾只有一个 l（不是 untill）", "distractors": ["l", "e"]}], "bonus": {"type": "ordinal", "label": "听音拼出序数词：9th", "answer": "ninth", "speakWord": "ninth", "spellLetters": ["n", "i", "n", "t", "h"], "tip": "超级高频坑：nine 必须去掉 e 再加 th（ninth）！", "distractors": ["e", "a"]}}, {"day": 18, "week": 3, "theme": "妈妈的首饰盒", "story": "Mum has a shiny **silver** ring and a **gold** **necklace**. They look very **expensive**, so I asked if I could **borrow** the bracelet for my play.", "words": [{"word": "necklace", "pos": "n", "collocation": "", "oxDef": "a chain of beads, gold, or silver worn around the neck", "clue": "You wear this pretty piece of jewellery around your neck.", "zh": "项链", "tip": "拆成 neck + lace 记，别丢掉中间的 k", "distractors": ["s", "i"]}, {"word": "silver", "pos": "adj/n", "collocation": "", "oxDef": "a shiny grey-white metal used to make coins and jewellery", "clue": "This shiny grey metal is used to make rings, spoons, and second-place medals.", "zh": "银；银色的", "tip": "结尾是 -er（s-i-l-v-e-r）", "distractors": ["a", "o"]}, {"word": "gold", "pos": "adj/n", "collocation": "", "oxDef": "a valuable shiny yellow metal used to make jewellery and medals", "clue": "Winners of a big race often get a shiny yellow medal made of this metal.", "zh": "金；金色的", "tip": "简单词，注意 o 发 /əʊ/", "distractors": ["u", "a"]}, {"word": "expensive", "pos": "adj", "collocation": "", "oxDef": "costing a lot of money", "clue": "You use this word when something costs a lot of money to buy.", "zh": "昂贵的", "tip": "结尾 -sive（e-x-p-e-n-s-i-v-e）", "distractors": ["c", "a"]}, {"word": "borrow", "pos": "v", "collocation": "borrow ... from", "oxDef": "to take and use something that belongs to someone else and give it back later", "clue": "You do this when you take a book from the library and bring it back next week.", "zh": "借入", "tip": "中间双 r，结尾 ow（b-o-r-r-o-w）", "distractors": ["a", "u"]}], "bonus": {"type": "surname", "label": "听音拼出高频姓氏（Surname 考场真题）", "answer": "Clark", "speakWord": "Clark", "spellLetters": ["C", "l", "a", "r", "k"], "tip": "姓氏首字母大写！结尾没有 e（C-l-a-r-k）", "distractors": ["e", "o"]}}, {"day": 19, "week": 3, "theme": "运动小意外", "story": "Tom fell off his bike and hurt his **elbow**, so now his arm feels **sore**. Luckily it is not **broken**—the nurse put on a **bandage** and gave him some **medicine**.", "words": [{"word": "medicine", "pos": "n", "collocation": "take medicine", "oxDef": "a liquid or pill you take when you are ill to make you feel better", "clue": "A doctor gives you this to drink or swallow when you are sick.", "zh": "药", "tip": "中间是 i-c-i（m-e-d-i-c-i-n-e），不可数名词", "distractors": ["s", "a"]}, {"word": "bandage", "pos": "n", "collocation": "", "oxDef": "a strip of cloth tied around a cut or hurt part of the body", "clue": "A nurse wraps this clean white cloth around a hurt arm or leg.", "zh": "绷带", "tip": "结尾 -age（b-a-n-d-a-g-e）", "distractors": ["i", "o"]}, {"word": "sore", "pos": "adj", "collocation": "a sore throat", "oxDef": "painful and hurting when you touch or move it", "clue": "Your throat or foot feels like this when it hurts a lot.", "zh": "疼痛的", "tip": "和 saw 同音，拼成 s-o-r-e", "distractors": ["a", "w"]}, {"word": "elbow", "pos": "n", "collocation": "", "oxDef": "the middle joint of your arm where it bends", "clue": "This part of your body is in the middle of your arm and lets it bend.", "zh": "手肘", "tip": "前面用冠词 an（an elbow）", "distractors": ["a", "u"]}, {"word": "broken", "pos": "adj", "collocation": "", "oxDef": "damaged or in pieces and not working properly", "clue": "A cup or a toy is like this when it falls and cracks into pieces.", "zh": "坏了的；骨折的", "tip": "中间是单 k（b-r-o-k-e-n）", "distractors": ["c", "a"]}], "bonus": {"type": "ordinal", "label": "听音拼出序数词：23rd", "answer": "twenty-third", "speakWord": "twenty-third", "spellLetters": ["t", "w", "e", "n", "t", "y", "-", "t", "h", "i", "r", "d"], "tip": "中间必须加连字符 -，注意 third 拼写", "distractors": ["u", "a"]}}, {"day": 20, "week": 3, "theme": "快乐飞行", "story": "Every **passenger** walked into the **airport** ready for a long **journey**. The **pilot** smiled and promised to **land** the plane smoothly in London.", "words": [{"word": "pilot", "pos": "n", "collocation": "", "oxDef": "a person who flies an aeroplane or helicopter", "clue": "This person sits at the front of a plane and flies it through the sky.", "zh": "飞行员", "tip": "结尾是 -ot 不是 -et（p-i-l-o-t）", "distractors": ["e", "a"]}, {"word": "airport", "pos": "n", "collocation": "at the airport", "oxDef": "a place where planes take off and land, with buildings for travellers", "clue": "You go to this busy place when you want to catch a plane.", "zh": "机场", "tip": "合成词 air + port，前面用冠词 an", "distractors": ["e", "u"]}, {"word": "passenger", "pos": "n", "collocation": "", "oxDef": "a person who is travelling in a car, bus, train, or plane, not driving it", "clue": "This person sits on a bus, train, or plane to travel to another place.", "zh": "乘客", "tip": "双 s + -enger（p-a-s-s-e-n-g-e-r）", "distractors": ["i", "o"]}, {"word": "land", "pos": "v", "collocation": "", "oxDef": "to come down from the air onto the ground or water", "clue": "A plane or a bird does this when it comes back down onto the ground.", "zh": "降落，着陆", "tip": "注意剑三这里常考动词“降落”", "distractors": ["e", "o"]}, {"word": "journey", "pos": "n", "collocation": "go on a journey", "oxDef": "an act of travelling from one place to another", "clue": "You go on this when you travel by car, train, or plane to a faraway place.", "zh": "旅程", "tip": "开头 our + 结尾 ey（j-o-u-r-n-e-y）", "distractors": ["a", "i"]}], "bonus": {"type": "name", "label": "听音拼出人名（剑三听力 Part 2 必考）", "answer": "Richard", "speakWord": "Richard", "spellLetters": ["R", "i", "c", "h", "a", "r", "d"], "tip": "人名首字母大写！中间 ch + ard", "distractors": ["e", "o"]}}, {"day": 21, "week": 3, "theme": "古老的城堡", "story": "More than a **century** ago, a kind **queen** lived in this stone **castle**. One night her golden **crown** seemed to **disappear** without a trace!", "words": [{"word": "castle", "pos": "n", "collocation": "", "oxDef": "a large strong stone building with high walls built in the past", "clue": "Kings and queens lived in this huge old stone building long ago.", "zh": "城堡", "tip": "中间 t 不发音（c-a-s-t-l-e）", "distractors": ["o", "i"]}, {"word": "queen", "pos": "n", "collocation": "", "oxDef": "a woman who rules a country, or the wife of a king", "clue": "This royal woman rules a country and wears a crown.", "zh": "女王，王后", "tip": "q 后永远跟 u，双 e（q-u-e-e-n）", "distractors": ["a", "i"]}, {"word": "crown", "pos": "n", "collocation": "", "oxDef": "a circle of gold and jewels worn on the head by a king or queen", "clue": "A king or queen wears this shiny gold circle on their head.", "zh": "王冠", "tip": "注意 ow 发 /aʊ/（c-r-o-w-n）", "distractors": ["u", "a"]}, {"word": "century", "pos": "n", "collocation": "", "oxDef": "a period of one hundred years", "clue": "This word means a long time of one hundred years.", "zh": "世纪，百年", "tip": "开头 c 发 /s/，结尾 -ury", "distractors": ["s", "a"]}, {"word": "disappear", "pos": "v", "collocation": "", "oxDef": "to go out of sight so you cannot see it any more", "clue": "Something does this when you suddenly cannot see it anywhere.", "zh": "消失", "tip": "一个 s，两个 p（d-i-s-a-p-p-e-a-r）", "distractors": ["o", "u"]}], "bonus": {"type": "ordinal", "label": "听音拼出序数词：8th", "answer": "eighth", "speakWord": "eighth", "spellLetters": ["e", "i", "g", "h", "t", "h"], "tip": "重点坑：eight 已有 t，直接加 h（不要写成 eightth）", "distractors": ["a", "s"]}}, {"day": 22, "week": 4, "theme": "餐馆聚餐", "story": "A friendly **waiter** brought our hot **meal** to the table in the **restaurant**. My brother used a fork, but I **prefer** eating noodles with **chopsticks**!", "words": [{"word": "waiter", "pos": "n", "collocation": "", "oxDef": "a man whose job is to bring food and drinks to people in a restaurant", "clue": "This person takes your order and carries plates of food to your table.", "zh": "男服务员", "tip": "wait + er，很好记", "distractors": ["o", "s"]}, {"word": "restaurant", "pos": "n", "collocation": "", "oxDef": "a place where you can buy and eat a meal", "clue": "Families go to this place when they want to sit down and buy dinner.", "zh": "餐厅", "tip": "超级易错词：中间藏着 au（r-e-s-t-a-u-r-a-n-t）", "distractors": ["o", "i"]}, {"word": "meal", "pos": "n", "collocation": "have a meal", "oxDef": "food that you eat at a regular time, such as breakfast, lunch, or dinner", "clue": "Breakfast, lunch, and dinner are all examples of this.", "zh": "一餐，饭", "tip": "ea 发 /iː/，别和 meat（肉）混淆", "distractors": ["t", "i"]}, {"word": "chopsticks", "pos": "n", "collocation": "a pair of chopsticks", "oxDef": "a pair of thin sticks used for picking up food", "clue": "You hold two thin wooden sticks in one hand to eat rice or noodles.", "zh": "筷子", "tip": "常考复数，结尾必须带 s（chop + sticks）", "distractors": ["a", "e"]}, {"word": "prefer", "pos": "v", "collocation": "", "oxDef": "to like one person or thing better than another", "clue": "You use this word when you like one food or game more than another.", "zh": "更喜欢", "tip": "p-r-e-f-e-r，过去式要双写 r（preferred）", "distractors": ["a", "o"]}], "bonus": {"type": "number", "label": "听音拼出数字：615", "answer": "six hundred and fifteen", "speakWord": "six hundred and fifteen", "spellLetters": ["s", "i", "x", " ", "h", "u", "n", "d", "r", "e", "d", " ", "a", "n", "d", " ", "f", "i", "f", "t", "e", "e", "n"], "tip": "注意 fifteen 是 fif-（不是 five-）", "distractors": ["v", "o"]}}, {"day": 23, "week": 4, "theme": "科学小实验", "story": "In our **science** lesson, we tried to **find out** which objects are **metal** and which are **plastic**. One day I want to **invent** a helpful robot!", "words": [{"word": "science", "pos": "n", "collocation": "", "oxDef": "the study of the natural world and how things work, through experiments", "clue": "In this school subject, you do experiments to learn about plants, light, and space.", "zh": "科学", "tip": "开头 sc-，中间 ie（s-c-i-e-n-c-e）", "distractors": ["a", "o"]}, {"word": "metal", "pos": "adj/n", "collocation": "", "oxDef": "a hard, usually shiny material such as iron, gold, or silver", "clue": "Keys, coins, and spoons are often made of this hard, shiny material.", "zh": "金属；金属的", "tip": "结尾是 -al（m-e-t-a-l），不是 -le", "distractors": ["i", "o"]}, {"word": "plastic", "pos": "adj/n", "collocation": "", "oxDef": "a light, strong material made by people, used for bottles, bags, and toys", "clue": "Many water bottles, rulers, and toy bricks are made from this light material.", "zh": "塑料；塑料的", "tip": "结尾是 -ic（p-l-a-s-t-i-c），不加 k", "distractors": ["k", "e"]}, {"word": "invent", "pos": "v", "collocation": "", "oxDef": "to design or make something completely new that has never existed before", "clue": "You do this when you think of and build a brand-new machine for the first time.", "zh": "发明", "tip": "in + vent，别和 invite（邀请）混淆", "distractors": ["a", "o"]}, {"word": "find out", "pos": "v", "collocation": "find out the answer", "oxDef": "to discover a fact or piece of information by asking, reading, or looking", "clue": "You do this when you ask a question or read a book to learn the truth.", "zh": "查明，弄清楚", "tip": "短语动词，两个词中间有空格", "distractors": ["e", "s"]}], "bonus": {"type": "name", "label": "听音拼出人名（剑三听力 Part 2 必考）", "answer": "Emma", "speakWord": "Emma", "spellLetters": ["E", "m", "m", "a"], "tip": "人名首字母大写！中间双 m（E-m-m-a）", "distractors": ["n", "i"]}}, {"day": 24, "week": 4, "theme": "剧院看演出", "story": "We went to the **theatre** **twice** this month to see a **wonderful** play. Every **actor** wore a bright, colourful **costume**!", "words": [{"word": "theatre", "pos": "n", "collocation": "at the theatre", "oxDef": "a building with a stage where people sit and watch plays or shows", "clue": "You buy a ticket and sit inside this building to watch actors perform a play.", "zh": "剧院", "tip": "剑桥英式拼作 theatre，美式拼作 theater", "distractors": ["i", "o"]}, {"word": "actor", "pos": "n", "collocation": "", "oxDef": "a person whose job is to perform in plays, films, or television programmes", "clue": "This person wears special clothes and acts in films or plays on a stage.", "zh": "演员", "tip": "前面用冠词 an（an actor）；结尾是 -or 不是 -er", "distractors": ["e", "u"]}, {"word": "costume", "pos": "n", "collocation": "wear a costume", "oxDef": "special clothes that someone wears for a play, a party, or a festival", "clue": "Actors wear these special clothes on stage to look like kings, pirates, or animals.", "zh": "戏服，装扮服", "tip": "结尾是 -ume（c-o-s-t-u-m-e）", "distractors": ["a", "i"]}, {"word": "wonderful", "pos": "adj", "collocation": "", "oxDef": "extremely good, pleasant, or enjoyable", "clue": "You use this word when a holiday, a show, or a gift is amazingly good.", "zh": "极好的，精彩的", "tip": "wonder + ful，结尾只有一个 l！", "distractors": ["a", "i"]}, {"word": "twice", "pos": "adv", "collocation": "twice a week", "oxDef": "two times", "clue": "This word means you do something two times, not just once.", "zh": "两次", "tip": "结尾是 -ice（t-w-i-c-e）", "distractors": ["s", "a"]}], "bonus": {"type": "ordinal", "label": "听音拼出序数词：30th", "answer": "thirtieth", "speakWord": "thirtieth", "spellLetters": ["t", "h", "i", "r", "t", "i", "e", "t", "h"], "tip": "重点坑：thirty 变 y 为 ie 再加 th（thirtieth）", "distractors": ["y", "a"]}}, {"day": 25, "week": 4, "theme": "守护地球家园", "story": "Earth is a special **planet** with deep blue **ocean**s. We must care for the **environment** so more animals do not become **extinct** in the **future**.", "words": [{"word": "environment", "pos": "n", "collocation": "the environment", "oxDef": "the natural world of land, sea, air, plants, and animals around us", "clue": "This word means the air, water, land, and nature all around us that we need to keep clean.", "zh": "环境", "tip": "超级易错：中间有个不发音的 n（en-vi-ron-ment）", "distractors": ["a", "u"]}, {"word": "ocean", "pos": "n", "collocation": "in the ocean", "oxDef": "a very large area of salty water that covers a big part of the Earth", "clue": "Whales, sharks, and octopuses swim in this huge area of salty water.", "zh": "海洋", "tip": "前面用冠词 an；注意中间是 ce（o-c-e-a-n）", "distractors": ["s", "i"]}, {"word": "planet", "pos": "n", "collocation": "", "oxDef": "a very large round object in space, such as Earth or Mars, that moves around a star", "clue": "Earth and Mars are examples of these big round worlds moving around the sun.", "zh": "行星", "tip": "结尾是 -et（p-l-a-n-e-t），别和 plant（植物）混淆", "distractors": ["i", "o"]}, {"word": "extinct", "pos": "adj", "collocation": "become extinct", "oxDef": "no longer living anywhere on Earth, like dinosaurs", "clue": "An animal group is like this when every single one of them has died out.", "zh": "灭绝的", "tip": "结尾是 -inct（e-x-t-i-n-c-t），别漏写 c", "distractors": ["s", "k"]}, {"word": "future", "pos": "n", "collocation": "in the future", "oxDef": "the time that will come after the present", "clue": "This word means all the days and years that have not happened yet.", "zh": "未来，将来", "tip": "结尾 -ture（f-u-t-u-r-e）", "distractors": ["o", "a"]}], "bonus": {"type": "surname", "label": "听音拼出高频姓氏（Surname 考场真题）", "answer": "Green", "speakWord": "Green", "spellLetters": ["G", "r", "e", "e", "n"], "tip": "姓氏首字母大写！中间双 e（G-r-e-e-n）", "distractors": ["a", "i"]}}, {"day": 26, "week": 4, "theme": "整理小书桌", "story": "My desk was so **untidy** with a **magazine**, a bottle of **glue**, and my **diary** all mixed up. I must not **forget** to tidy it before bedtime!", "words": [{"word": "diary", "pos": "n", "collocation": "keep a diary", "oxDef": "a book in which you write down what happens to you each day", "clue": "You write about your day and your secret thoughts in this little book.", "zh": "日记", "tip": "d-i-a-r-y，注意 i 在 a 前（dairy 是乳制品）", "distractors": ["e", "o"]}, {"word": "magazine", "pos": "n", "collocation": "", "oxDef": "a thin paper book with colourful pictures and articles that comes out every week or month", "clue": "This colourful thin book has photos, puzzles, and fun stories about sport or animals.", "zh": "杂志", "tip": "结尾是 -zine（m-a-g-a-z-i-n-e）", "distractors": ["s", "o"]}, {"word": "glue", "pos": "n/v", "collocation": "", "oxDef": "a sticky liquid or paste used to join pieces of paper or wood together", "clue": "You use this sticky thing in art class to stick two pieces of paper together.", "zh": "胶水；粘贴", "tip": "结尾是 ue（g-l-u-e），和 blue 押韵", "distractors": ["o", "a"]}, {"word": "untidy", "pos": "adj", "collocation": "", "oxDef": "not neat or clean, with things left lying in the wrong places", "clue": "A bedroom is like this when clothes and toys are all over the floor.", "zh": "不整洁的，凌乱的", "tip": "否定前缀 un + tidy（整洁的）", "distractors": ["e", "a"]}, {"word": "forget", "pos": "v", "collocation": "", "oxDef": "to not remember something", "clue": "You do this when you leave your umbrella on the bus because it slips your mind.", "zh": "忘记", "tip": "for + get，注意过去式是 forgot", "distractors": ["a", "u"]}], "bonus": {"type": "number", "label": "听音拼出数字：740", "answer": "seven hundred and forty", "speakWord": "seven hundred and forty", "spellLetters": ["s", "e", "v", "e", "n", " ", "h", "u", "n", "d", "r", "e", "d", " ", "a", "n", "d", " ", "f", "o", "r", "t", "y"], "tip": "超级拼写坑：forty（40）中间没有 u！不是 fourty！", "distractors": ["u", "i"]}}, {"day": 27, "week": 4, "theme": "秋日公园", "story": "In early **autumn**, the afternoon air still felt **warm**. A white **swan** swam on the lake while a bright **butterfly** danced **everywhere** among the flowers.", "words": [{"word": "swan", "pos": "n", "collocation": "", "oxDef": "a large, graceful white bird with a very long neck that lives on lakes and rivers", "clue": "This big white bird has a long curved neck and glides smoothly across a lake.", "zh": "天鹅", "tip": "注意 wa 发 /wɒ/（s-w-a-n）", "distractors": ["o", "e"]}, {"word": "butterfly", "pos": "n", "collocation": "", "oxDef": "an insect with four large, colourful wings that flies from flower to flower", "clue": "This pretty insect has colourful wings and starts its life as a caterpillar.", "zh": "蝴蝶", "tip": "合成词 butter + fly，复数改 y 为 ies", "distractors": ["a", "o"]}, {"word": "autumn", "pos": "n", "collocation": "in autumn", "oxDef": "the season between summer and winter when leaves fall from the trees", "clue": "In this season, the leaves turn orange and brown and fall off the trees.", "zh": "秋天", "tip": "英式用 autumn（结尾 n 不发音），美式用 fall", "distractors": ["o", "e"]}, {"word": "warm", "pos": "adj", "collocation": "", "oxDef": "fairly hot in a comfortable, pleasant way", "clue": "A sunny spring day or a cosy wool scarf feels like this.", "zh": "温暖的", "tip": "注意 ar 在 w 后发 /ɔː/（w-a-r-m）", "distractors": ["o", "e"]}, {"word": "everywhere", "pos": "adv", "collocation": "", "oxDef": "in or to all places", "clue": "You use this word when you look in all places or see something all around you.", "zh": "到处，处处", "tip": "合成词 every + where，中间不加空格", "distractors": ["a", "i"]}], "bonus": {"type": "name", "label": "听音拼出人名（剑三听力 Part 2 必考）", "answer": "Oliver", "speakWord": "Oliver", "spellLetters": ["O", "l", "i", "v", "e", "r"], "tip": "人名首字母大写！结尾是 -er（O-l-i-v-e-r）", "distractors": ["a", "u"]}}, {"day": 28, "week": 4, "theme": "生日大惊喜", "story": "We sent an **invitation** to each friend and kept the party a **secret**. Dad had to **whisper** the plan, and Mum was so **pleased** with the big **surprise**!", "words": [{"word": "invitation", "pos": "n", "collocation": "send an invitation", "oxDef": "a written card or spoken message asking someone to come to a party or event", "clue": "You send this card to your friends to ask them to come to your birthday party.", "zh": "邀请函，邀请", "tip": "前面用冠词 an；注意中间是 vi-ta-tion", "distractors": ["e", "s"]}, {"word": "surprise", "pos": "n", "collocation": "a big surprise", "oxDef": "something unexpected that happens and makes you feel amazed", "clue": "You get this when someone gives you a gift or a party that you did not expect.", "zh": "惊喜，惊奇", "tip": "开头是 sur-（别漏掉第一个 r！s-u-r-p-r-i-s-e）", "distractors": ["z", "a"]}, {"word": "secret", "pos": "n", "collocation": "keep a secret", "oxDef": "something that you do not want other people to know about", "clue": "If your friend tells you this, you must not tell anyone else.", "zh": "秘密", "tip": "两个元音都是 e（s-e-c-r-e-t）", "distractors": ["i", "a"]}, {"word": "pleased", "pos": "adj", "collocation": "be pleased with", "oxDef": "happy and satisfied about something that happened", "clue": "You feel like this when you are happy with your work or a nice gift.", "zh": "高兴的，满意的", "tip": "please 去掉 e 加 ed（p-l-e-a-s-e-d）", "distractors": ["i", "z"]}, {"word": "whisper", "pos": "v", "collocation": "", "oxDef": "to speak very quietly using your breath so only someone close can hear", "clue": "You do this when you talk very softly in a library or tell a secret.", "zh": "低语，耳语", "tip": "开头 wh-（w-h-i-s-p-e-r）", "distractors": ["a", "o"]}], "bonus": {"type": "ordinal", "label": "听音拼出序数词：31st", "answer": "thirty-first", "speakWord": "thirty-first", "spellLetters": ["t", "h", "i", "r", "t", "y", "-", "f", "i", "r", "s", "t"], "tip": "中间必须有连字符 -（thirty-first）", "distractors": ["e", "a"]}}];
+
+// 将数字与序数词彩蛋升级为“听音写数字/序数词”模式（不剧透答案，不要求默写英文单词）
+const DIGIT_BONUS_MAP = {
+  2: '21st', 4: '105', 6: '5th', 9: '12th', 11: '305',
+  13: '20th', 15: '480', 17: '9th', 19: '23rd', 21: '8th',
+  22: '615', 24: '30th', 26: '740', 28: '31st'
+};
+DAYS.forEach(d => {
+  const b = d.bonus;
+  if (b.type === 'number' || b.type === 'ordinal') {
+    b.englishWords = b.answer;
+    b.digitAnswer = DIGIT_BONUS_MAP[d.day] || b.answer;
+    b.label = b.type === 'number'
+      ? '听音输入数字（剑三听力 Part 2 必考）'
+      : '听音输入序数词（如 1st / 22nd）';
+  }
+});
+
+const STORAGE_KEY = 'flyers_vocab_v4_state';
+
+// 状态加载（按 day 编号和 word 字符串存储，方便未来无缝合并 Weeks 5-14）
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    accent: 'UK',
+    currentDay: 1,
+    days: {},
+    mastered: {},
+    stubborn: []
+  };
+}
+
+let state = loadState();
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getDayState(dayNum) {
+  const k = String(dayNum);
+  if (!state.days[k]) {
+    state.days[k] = { s1: false, s2: false, s3: false, s4: false, firstTryOk: 0, totalSpell: 0 };
+  }
+  return state.days[k];
+}
+
+function isDayComplete(dayNum) {
+  const ds = getDayState(dayNum);
+  return ds.s1 && ds.s2 && ds.s3 && ds.s4;
+}
+
+// 启动时自动定位到第一个未通关的天
+let activeDay = state.currentDay || 1;
+if (activeDay < 1 || activeDay > DAYS.length) activeDay = 1;
+let activeWeek = Math.ceil(activeDay / 7);
+let activeStage = 1; // 1, 2, 3, 4, or 'summary'
+
+// 局部关卡运行态
+let s1WordIdx = 0;
+let s1ShowZh = false;
+let s1FastMode = false;
+let s1FastObj = null;
+
+let s2Clues = [];
+let s2Words = [];
+let s2SelClue = null;
+let s2SelWord = null;
+let s2Matched = new Set();
+
+let s3Queue = [];
+let s3Idx = 0;
+let s3Obj = null;
+
+let s4Obj = null;
+let s4FlashTimer = null;
+let s4ShowFlash = false;
+
+// ==================== 发音引擎（有道英美真人 + 清晰女声兜底） ====================
+let currentAudio = null;
+let speechSeqTimer = null;
+
+function stopAllAudio() {
+  if (currentAudio) {
+    try { currentAudio.pause(); } catch (e) {}
+    currentAudio = null;
+  }
+  if (speechSeqTimer) {
+    clearTimeout(speechSeqTimer);
+    speechSeqTimer = null;
+  }
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+function speakFallbackTTS(text, accent, rate = 0.88, onEnd = null) {
+  if (!('speechSynthesis' in window)) {
+    if (onEnd) onEnd();
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(text);
+  const lang = accent === 'US' ? 'en-US' : 'en-GB';
+  utter.lang = lang;
+  utter.rate = rate;
+  const voices = window.speechSynthesis.getVoices() || [];
+  const preferred = accent === 'US'
+    ? ['Samantha', 'Google US English', 'Ava', 'Allison', 'Zira']
+    : ['Serena', 'Kate', 'Martha', 'Google UK English Female', 'Hazel', 'Libby'];
+  let chosen = null;
+  for (const name of preferred) {
+    chosen = voices.find(v => v.name && v.name.includes(name));
+    if (chosen) break;
+  }
+  if (!chosen) {
+    chosen = voices.find(v => v.lang && v.lang.startsWith(lang) && !/Daniel|Arthur/i.test(v.name));
+  }
+  if (chosen) utter.voice = chosen;
+  if (onEnd) utter.onend = onEnd;
+  window.speechSynthesis.speak(utter);
+}
+
+function playAudio(text, accentOverride = null, rate = 0.9, onEnd = null) {
+  stopAllAudio();
+  const accent = accentOverride || state.accent || 'UK';
+  const type = accent === 'US' ? 2 : 1;
+  const clean = text.replace(/\*\*/g, '').trim();
+  const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${type}`;
+  const audio = new Audio(url);
+  currentAudio = audio;
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    if (onEnd) onEnd();
+  };
+  audio.playbackRate = rate;
+  audio.onended = finish;
+  audio.onerror = () => {
+    if (finished) return;
+    speakFallbackTTS(clean, accent, rate, finish);
+  };
+  const playPromise = audio.play();
+  if (playPromise && playPromise.catch) {
+    playPromise.catch(() => {
+      if (!finished) speakFallbackTTS(clean, accent, rate, finish);
+    });
+  }
+}
+
+function playSpellLetters(letters, onHighlight) {
+  stopAllAudio();
+  const accent = state.accent || 'UK';
+  const type = accent === 'US' ? 2 : 1;
+  let i = 0;
+
+  function next() {
+    if (i >= letters.length) {
+      if (onHighlight) onHighlight(-1);
+      return;
+    }
+    const ch = letters[i];
+    if (ch === ' ' || ch === '-') {
+      i++;
+      speechSeqTimer = setTimeout(next, 320);
+      return;
+    }
+    if (onHighlight) onHighlight(i);
+    const speakCh = ch.toUpperCase();
+    const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(speakCh)}&type=${type}`;
+    const audio = new Audio(url);
+    currentAudio = audio;
+    let moved = false;
+    const goNext = () => {
+      if (moved) return;
+      moved = true;
+      i++;
+      speechSeqTimer = setTimeout(next, 240);
+    };
+    audio.onended = goNext;
+    audio.onerror = () => speakFallbackTTS(speakCh, accent, 0.78, goNext);
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => speakFallbackTTS(speakCh, accent, 0.78, goNext));
+  }
+  next();
+}
+
+function setAccent(acc) {
+  state.accent = acc;
+  saveState();
+  renderTopControls();
+  if (activeStage === 4) renderMain();
+}
+
+// ==================== 撒花 & 手机推送横幅 ====================
+let pushTimer = null;
+function showPushBanner(dayNum) {
+  const el = document.getElementById('pushBanner');
+  const sub = document.getElementById('pushSub');
+  const d = DAYS[dayNum - 1];
+  sub.textContent = `Day ${dayNum}「${d.theme}」全部 4 关已亮绿勾！点击收起`;
+  el.classList.add('show');
+  if (pushTimer) clearTimeout(pushTimer);
+  pushTimer = setTimeout(hidePushBanner, 4800);
+}
+function hidePushBanner() {
+  document.getElementById('pushBanner').classList.remove('show');
+}
+
+function fireConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#247a4d', '#34d399', '#f59e0b', '#38bdf8', '#fb7185', '#facc15'];
+  const pieces = Array.from({ length: 110 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 140,
+    w: 7 + Math.random() * 6,
+    h: 5 + Math.random() * 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vx: (Math.random() - 0.5) * 4,
+    vy: 2.8 + Math.random() * 4,
+    rot: Math.random() * 360,
+    vrot: (Math.random() - 0.5) * 10
+  }));
+  let frame = 0;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of pieces) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.05;
+      p.rot += p.vrot;
+      if (p.y < canvas.height + 20) alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    frame++;
+    if (alive && frame < 190) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  tick();
+}
+
+function celebrateDay(dayNum) {
+  fireConfetti();
+  showPushBanner(dayNum);
+}
+
+// ==================== 拼写积木通用引擎 ====================
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function createTilePuzzle(target, distractors = [], caseSensitive = false) {
+  const slots = [];
+  const letterPool = [];
+  for (let i = 0; i < target.length; i++) {
+    const ch = target[i];
+    if (ch === ' ' || ch === '-') {
+      slots.push({ fixed: true, char: ch, filled: ch, tileId: null });
+    } else {
+      slots.push({ fixed: false, char: ch, filled: null, tileId: null });
+      letterPool.push(ch);
+    }
+  }
+  const extra = (distractors || []).slice(0, 3);
+  const allLetters = shuffle(letterPool.concat(extra));
+  const tiles = allLetters.map((ch, idx) => ({ id: idx, char: ch, used: false }));
+  return {
+    target,
+    caseSensitive,
+    slots,
+    tiles,
+    submitted: false,
+    isCorrect: false,
+    firstAttempt: true,
+    highlightIdx: -1
+  };
+}
+
+function tapTile(puzzle, tileId) {
+  if (puzzle.submitted) return;
+  const tile = puzzle.tiles.find(t => t.id === tileId);
+  if (!tile || tile.used) return;
+  const emptySlot = puzzle.slots.find(s => !s.fixed && s.filled === null);
+  if (!emptySlot) return;
+  emptySlot.filled = tile.char;
+  emptySlot.tileId = tile.id;
+  tile.used = true;
+}
+
+function tapSlot(puzzle, slotIdx) {
+  if (puzzle.submitted) return;
+  const s = puzzle.slots[slotIdx];
+  if (!s || s.fixed || s.filled === null) return;
+  const tile = puzzle.tiles.find(t => t.id === s.tileId);
+  if (tile) tile.used = false;
+  s.filled = null;
+  s.tileId = null;
+}
+
+function clearPuzzle(puzzle) {
+  puzzle.submitted = false;
+  puzzle.isCorrect = false;
+  for (const s of puzzle.slots) {
+    if (!s.fixed) { s.filled = null; s.tileId = null; }
+  }
+  for (const t of puzzle.tiles) t.used = false;
+}
+
+function isPuzzleFull(puzzle) {
+  return puzzle.slots.every(s => s.fixed || s.filled !== null);
+}
+
+function evaluatePuzzle(puzzle) {
+  const typed = puzzle.slots.map(s => s.filled || '').join('');
+  const ok = puzzle.caseSensitive
+    ? typed === puzzle.target
+    : typed.toLowerCase() === puzzle.target.toLowerCase();
+  puzzle.submitted = true;
+  puzzle.isCorrect = ok;
+  return ok;
+}
+
+function renderSlotsHTML(puzzle, onSlotClickFnName) {
+  let html = '<div class="spell-slots-wrap">';
+  let groups = [[]];
+  puzzle.slots.forEach((s, idx) => {
+    if (s.fixed && s.char === ' ') {
+      groups.push([]);
+    } else {
+      groups[groups.length - 1].push({ s, idx });
+    }
+  });
+  for (const g of groups) {
+    html += '<div class="word-group">';
+    for (const { s, idx } of g) {
+      if (s.fixed) {
+        html += `<div class="slot fixed">${s.char}</div>`;
+      } else {
+        let cls = 'slot';
+        if (s.filled !== null) cls += ' filled';
+        if (puzzle.highlightIdx === idx) cls += ' active-speak';
+        if (puzzle.submitted) {
+          const match = puzzle.caseSensitive
+            ? s.filled === s.char
+            : (s.filled || '').toLowerCase() === s.char.toLowerCase();
+          cls += match ? ' ok' : ' bad';
+        }
+        html += `<div class="${cls}" onclick="${onSlotClickFnName}(${idx})">${s.filled || ''}</div>`;
+      }
+    }
+    html += '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+function renderTilesHTML(puzzle, onTileClickFnName) {
+  let html = '<div class="tile-grid">';
+  for (const t of puzzle.tiles) {
+    html += `<button class="tile ${t.used ? 'used' : ''}" onclick="${onTileClickFnName}(${t.id})">${t.char}</button>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+// ==================== 艾宾浩斯复习队列 ====================
+function getReviewWordsForDay(dayNum) {
+  const intervals = [1, 2, 4, 7, 15];
+  const seen = new Set();
+  const todayWords = new Set(DAYS[dayNum - 1].words.map(w => w.word));
+  const pool = [];
+
+  for (const sw of state.stubborn) {
+    if (todayWords.has(sw) || seen.has(sw)) continue;
+    const found = findWordEntry(sw);
+    if (found && found.day < dayNum) {
+      pool.push({ ...found.entry, isReview: true, reviewReason: '🎒 顽固词重点复习' });
+      seen.add(sw);
+      if (pool.length >= 2) break;
+    }
+  }
+
+  for (const gap of intervals) {
+    const prevDay = dayNum - gap;
+    if (prevDay < 1) continue;
+    const pDayObj = DAYS[prevDay - 1];
+    for (const w of pDayObj.words) {
+      if (pool.length >= 4) break;
+      if (seen.has(w.word) || todayWords.has(w.word)) continue;
+      if (state.mastered[w.word] && gap < 7) continue;
+      pool.push({ ...w, isReview: true, reviewReason: `🔄 艾宾浩斯第 ${gap} 天复习` });
+      seen.add(w.word);
+      break;
+    }
+    if (pool.length >= 4) break;
+  }
+  return pool;
+}
+
+function findWordEntry(wordStr) {
+  for (const d of DAYS) {
+    for (const w of d.words) {
+      if (w.word === wordStr) return { day: d.day, entry: w };
+    }
+  }
+  return null;
+}
+
+function addStubborn(wordStr) {
+  if (!state.stubborn.includes(wordStr)) {
+    state.stubborn.unshift(wordStr);
+    saveState();
+    renderTopControls();
+  }
+}
+function removeStubborn(wordStr) {
+  state.stubborn = state.stubborn.filter(w => w !== wordStr);
+  saveState();
+  renderTopControls();
+  renderPocketList();
+}
+
+// ==================== 关卡初始化与切换 ====================
+function selectWeek(w) {
+  activeWeek = w;
+  const firstDayOfWeek = (w - 1) * 7 + 1;
+  selectDay(firstDayOfWeek);
+}
+
+function selectDay(dayNum) {
+  stopAllAudio();
+  activeDay = dayNum;
+  activeWeek = Math.ceil(dayNum / 7);
+  state.currentDay = dayNum;
+  saveState();
+  s1WordIdx = 0;
+  s1ShowZh = false;
+  s1FastMode = false;
+  s1FastObj = null;
+  initStage2();
+  initStage3();
+  initStage4();
+  activeStage = isDayComplete(dayNum) ? 'summary' : 1;
+  renderAll();
+}
+
+function selectStage(st) {
+  stopAllAudio();
+  activeStage = st;
+  if (st === 1) { s1ShowZh = false; s1FastMode = false; }
+  if (st === 2 && s2Clues.length === 0) initStage2();
+  if (st === 3 && s3Queue.length === 0) initStage3();
+  if (st === 4 && !s4Obj) initStage4();
+  renderAll();
+}
+
+function markStageDone(stageNum) {
+  const ds = getDayState(activeDay);
+  const wasAllDone = isDayComplete(activeDay);
+  ds['s' + stageNum] = true;
+  saveState();
+  const nowAllDone = isDayComplete(activeDay);
+  if (!wasAllDone && nowAllDone) {
+    activeStage = 'summary';
+    renderAll();
+    setTimeout(() => celebrateDay(activeDay), 180);
+  } else {
+    renderAll();
+  }
+}
+
+function nextUnfinishedStage() {
+  const ds = getDayState(activeDay);
+  for (let i = 1; i <= 4; i++) {
+    if (!ds['s' + i]) return i;
+  }
+  return 'summary';
+}
+
+function stageLabel(n) {
+  return ['', '① 短文识词', '② 英英连线', '③ 拼写积木', '④ 听力彩蛋'][n] || '';
+}
+
+function initStage2() {
+  const d = DAYS[activeDay - 1];
+  s2Clues = shuffle(d.words.map((w, i) => ({ id: i, text: w.clue })));
+  s2Words = shuffle(d.words.map((w, i) => ({ id: i, text: w.word })));
+  s2SelClue = null;
+  s2SelWord = null;
+  s2Matched = new Set();
+}
+
+function initStage3() {
+  const d = DAYS[activeDay - 1];
+  const newWords = d.words
+    .filter(w => !state.mastered[w.word])
+    .map(w => ({ ...w, isReview: false, reviewReason: '✨ 今日新词' }));
+  const reviews = getReviewWordsForDay(activeDay);
+  s3Queue = newWords.concat(reviews);
+  if (s3Queue.length === 0) {
+    s3Queue = d.words.map(w => ({ ...w, isReview: false, reviewReason: '⚡ 熟词快速巩固' }));
+  }
+  s3Idx = 0;
+  buildS3Puzzle();
+}
+
+function buildS3Puzzle() {
+  const item = s3Queue[s3Idx];
+  if (!item) { s3Obj = null; return; }
+  const dist = item.isReview ? (item.distractors || ['e', 'a']) : [];
+  s3Obj = createTilePuzzle(item.word, dist, false);
+}
+
+function initStage4() {
+  const b = DAYS[activeDay - 1].bonus;
+  if (b.type === 'number' || b.type === 'ordinal') {
+    s4Obj = {
+      mode: b.type,
+      digits: '',
+      suffix: '',
+      target: b.digitAnswer,
+      submitted: false,
+      isCorrect: false
+    };
+  } else {
+    const caseSens = b.type === 'name' || b.type === 'surname';
+    s4Obj = createTilePuzzle(b.answer, b.distractors || ['e', 'a'], caseSens);
+    s4Obj.mode = 'tiles';
+  }
+  s4ShowFlash = false;
+}
+
+// ==================== 渲染顶栏与导航 ====================
+function renderTopControls() {
+  document.getElementById('btnUK').classList.toggle('active', state.accent === 'UK');
+  document.getElementById('btnUS').classList.toggle('active', state.accent === 'US');
+  document.getElementById('pocketCount').textContent = state.stubborn.length;
+}
+
+function renderNav() {
+  const wt = document.getElementById('weekTabs');
+  wt.innerHTML = [1, 2, 3, 4].map(w => {
+    const start = (w - 1) * 7 + 1;
+    const end = w * 7;
+    let doneCnt = 0;
+    for (let i = start; i <= end; i++) if (isDayComplete(i)) doneCnt++;
+    return `<button class="week-tab ${activeWeek === w ? 'active' : ''}" onclick="selectWeek(${w})">
+      Week ${w}<span>${doneCnt}/7 天</span>
+    </button>`;
+  }).join('');
+
+  const dp = document.getElementById('dayPills');
+  const startDay = (activeWeek - 1) * 7 + 1;
+  let pillsHtml = '';
+  for (let d = startDay; d < startDay + 7; d++) {
+    const cls = ['day-pill'];
+    if (d === activeDay) cls.push('active');
+    if (isDayComplete(d)) cls.push('done');
+    pillsHtml += `<button class="${cls.join(' ')}" onclick="selectDay(${d})">
+      <span class="dp-num">D${d}</span>
+      <span class="dp-sub">${DAYS[d - 1].theme.slice(0, 3)}</span>
+    </button>`;
+  }
+  dp.innerHTML = pillsHtml;
+
+  const cur = DAYS[activeDay - 1];
+  document.getElementById('dayTitleLabel').textContent = `Day ${cur.day} · ${cur.theme}`;
+  let totalDone = 0;
+  for (let i = 1; i <= DAYS.length; i++) if (isDayComplete(i)) totalDone++;
+  document.getElementById('overallProgressLabel').textContent = `已通关 ${totalDone} / ${DAYS.length} 天`;
+}
+
+function renderStageBar() {
+  const ds = getDayState(activeDay);
+  const defs = [
+    { n: 1, no: '①', txt: '短文识词', done: ds.s1 },
+    { n: 2, no: '②', txt: '英英连线', done: ds.s2 },
+    { n: 3, no: '③', txt: '拼写积木', done: ds.s3 },
+    { n: 4, no: '④', txt: '听力彩蛋', done: ds.s4 }
+  ];
+  document.getElementById('stageGrid').innerHTML = defs.map(x => `
+    <button class="stage-pill ${activeStage === x.n ? 'active' : ''} ${x.done ? 'done' : ''}" onclick="selectStage(${x.n})">
+      <span class="sp-no">${x.no}</span>
+      <span class="sp-txt">${x.txt}</span>
+    </button>
+  `).join('');
+
+  const doneCount = [ds.s1, ds.s2, ds.s3, ds.s4].filter(Boolean).length;
+  const stEl = document.getElementById('stageStatus');
+  if (doneCount === 4) {
+    stEl.className = 'stage-status all-done';
+    stEl.innerHTML = `<span>🎉 今日 4 关全部亮绿勾！</span><button style="border:none;background:var(--primary);color:#fff;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;" onclick="selectStage('summary')">看战绩卡 →</button>`;
+  } else {
+    stEl.className = 'stage-status';
+    stEl.innerHTML = `<span>已完成 ${doneCount}/4 关，全部亮绿勾解锁撒花！</span><span>可自由选关</span>`;
+  }
+}
+
+// ==================== 渲染第 1 关：短文识词 ====================
+function renderStage1() {
+  const d = DAYS[activeDay - 1];
+  const w = d.words[s1WordIdx];
+  const isMastered = Boolean(state.mastered[w.word]);
+
+  let storyHtml = d.story.replace(/\*\*([^*]+)\*\*/g, (m, wordText) => {
+    const idx = d.words.findIndex(item => item.word.toLowerCase() === wordText.toLowerCase());
+    const selCls = idx === s1WordIdx ? ' selected' : '';
+    return `<span class="story-hl${selCls}" onclick="pickS1Word(${idx >= 0 ? idx : 0})">${wordText}</span>`;
+  });
+
+  const chipsHtml = d.words.map((item, idx) => {
+    const m = state.mastered[item.word] ? ' mastered' : '';
+    const act = idx === s1WordIdx ? ' active' : '';
+    return `<button class="word-chip${m}${act}" onclick="pickS1Word(${idx})">${state.mastered[item.word] ? '⚡ ' : ''}${item.word}</button>`;
+  }).join('');
+
+  let fastHtml = '';
+  if (s1FastMode && s1FastObj) {
+    const full = isPuzzleFull(s1FastObj);
+    fastHtml = `
+      <div style="margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--border);">
+        <div class="badge badge-amber">⚡ 秒过挑战 · 含 2 个干扰字母</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:6px;">听音拼出这个词，一次拼对直接标记已掌握！</div>
+        ${renderSlotsHTML(s1FastObj, 's1FastTapSlot')}
+        ${renderTilesHTML(s1FastObj, 's1FastTapTile')}
+        ${s1FastObj.submitted ? (
+          s1FastObj.isCorrect
+            ? `<div class="feedback-box feedback-ok">🎉 太牛啦！<strong>${w.word}</strong> 秒过成功，已标记掌握（7 天后抽查）。</div>`
+            : `<div class="feedback-box feedback-bad">差一点点！正确拼写是 <strong>${w.word}</strong>，稍后在「③ 拼写积木」再巩固一次吧。</div>`
+        ) : ''}
+        <div class="btn-row">
+          ${!s1FastObj.submitted
+            ? `<button class="btn btn-soft" onclick="s1FastMode=false;renderMain();">取消</button>
+               <button class="btn btn-primary" ${full ? '' : 'disabled style="opacity:0.45;"'} onclick="submitS1Fast()">提交检验 ✓</button>`
+            : `<button class="btn btn-primary" onclick="s1FastMode=false;renderMain();">回到词卡</button>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  const ds = getDayState(activeDay);
+  const nextSt = nextUnfinishedStage();
+  const completeBtn = ds.s1
+    ? `<button class="btn btn-primary" onclick="selectStage(${nextSt === 'summary' ? "'summary'" : nextSt})">第 1 关已亮绿勾 · 去 ${nextSt === 'summary' ? '看战绩卡' : stageLabel(nextSt)} →</button>`
+    : `<button class="btn btn-primary" onclick="markStageDone(1)">我读懂这 5 个词啦 ✓</button>`;
+
+  return `
+    <div class="card">
+      <div class="badge badge-green">📖 第 1 关 · 微场景短文初遇</div>
+      <div class="story-box">${storyHtml}</div>
+      <div class="audio-row" style="margin-bottom:0;">
+        <button class="btn-audio" onclick="playAudio(DAYS[activeDay-1].story, 'UK', 0.92)">🇬🇧 听英音短文</button>
+        <button class="btn-audio us" onclick="playAudio(DAYS[activeDay-1].story, 'US', 0.92)">🇺🇸 听美音短文</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="word-tabs">${chipsHtml}</div>
+      <div class="word-head">
+        <div>
+          <div class="word-title">${w.word}<span class="word-pos">${w.pos}</span></div>
+          ${w.collocation ? `<div class="colloc-sub">常见搭配：${w.collocation}</div>` : ''}
+        </div>
+        ${isMastered ? `<span class="badge badge-green" style="margin:0;">⚡ 已秒过</span>` : ''}
+      </div>
+
+      <div class="audio-row">
+        <button class="btn-audio" onclick="playAudio('${w.word.replace(/'/g, "\\'")}', 'UK')">🇬🇧 英音</button>
+        <button class="btn-audio us" onclick="playAudio('${w.word.replace(/'/g, "\\'")}', 'US')">🇺🇸 美音</button>
+        ${!isMastered && !s1FastMode ? `<button class="btn-audio" style="border-color:#fcd34d;background:#fef3c7;color:#92400e;" onclick="startS1Fast()">⚡ 我早就会了</button>` : ''}
+      </div>
+
+      <div class="ox-box">
+        <div class="ox-label">Oxford Children's Style · 英英释义</div>
+        <div class="ox-text">${w.oxDef}</div>
+      </div>
+
+      <button class="zh-reveal ${s1ShowZh ? 'shown' : ''}" onclick="s1ShowZh=!s1ShowZh;renderMain();">
+        ${s1ShowZh ? `中文释义：${w.zh}` : '👀 先读英文，实在不懂再点这里看中文'}
+      </button>
+
+      <div class="tip-pill">💡 考场贴士：${w.tip}</div>
+
+      ${fastHtml}
+
+      ${!s1FastMode ? `
+        <div class="btn-row" style="margin-top:6px;">
+          <button class="btn btn-soft" onclick="pickS1Word((s1WordIdx + 4) % 5)">← 上一个词</button>
+          <button class="btn btn-soft" onclick="pickS1Word((s1WordIdx + 1) % 5)">下一个词 →</button>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">${completeBtn}</div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function pickS1Word(idx) {
+  s1WordIdx = idx;
+  s1ShowZh = false;
+  s1FastMode = false;
+  renderMain();
+  const w = DAYS[activeDay - 1].words[idx];
+  playAudio(w.word);
+}
+
+function startS1Fast() {
+  const w = DAYS[activeDay - 1].words[s1WordIdx];
+  s1FastMode = true;
+  s1FastObj = createTilePuzzle(w.word, w.distractors || ['e', 'a'], false);
+  renderMain();
+  playAudio(w.word);
+}
+function s1FastTapTile(id) { tapTile(s1FastObj, id); renderMain(); }
+function s1FastTapSlot(idx) { tapSlot(s1FastObj, idx); renderMain(); }
+function submitS1Fast() {
+  const w = DAYS[activeDay - 1].words[s1WordIdx];
+  const ok = evaluatePuzzle(s1FastObj);
+  if (ok) {
+    state.mastered[w.word] = activeDay;
+    saveState();
+    initStage3();
+  }
+  renderMain();
+}
+
+// ==================== 渲染第 2 关：剑三 Part 1 英英连线 ====================
+function renderStage2() {
+  const allMatched = s2Matched.size === 5;
+  const nextSt = nextUnfinishedStage();
+
+  const cluesHtml = s2Clues.map((c) => {
+    const isM = s2Matched.has(c.id);
+    const isSel = s2SelClue === c.id;
+    return `<button class="match-item ${isM ? 'matched' : ''} ${isSel ? 'selected' : ''}" id="s2c-${c.id}" onclick="tapS2Clue(${c.id})">
+      ${isM ? '✅ ' : ''}${c.text}
+    </button>`;
+  }).join('');
+
+  const wordsHtml = s2Words.map((w) => {
+    const isM = s2Matched.has(w.id);
+    const isSel = s2SelWord === w.id;
+    return `<button class="match-item word-side ${isM ? 'matched' : ''} ${isSel ? 'selected' : ''}" id="s2w-${w.id}" onclick="tapS2Word(${w.id})">
+      ${isM ? '✅ ' : ''}${w.text}
+    </button>`;
+  }).join('');
+
+  return `
+    <div class="card">
+      <div class="badge badge-sky">🔗 第 2 关 · 剑三 Part 1 英英释义连线</div>
+      <div style="font-size:13px;color:var(--muted);">先点左边的英文线索句，再点右边对应的单词（纯单词匹配，对齐真题）。</div>
+      <div class="match-grid">
+        <div class="match-col">${cluesHtml}</div>
+        <div class="match-col">${wordsHtml}</div>
+      </div>
+
+      ${allMatched ? `
+        <div class="feedback-box feedback-ok" style="margin-top:14px;">
+          ✅ 第 2 关英英连线全对！顶部「② 英英连线」已亮绿勾！
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="selectStage(${nextSt === 'summary' ? "'summary'" : nextSt})">
+            ${nextSt === 'summary' ? '全部通关！查看战绩卡 →' : `去挑战还没做的 ${stageLabel(nextSt)} →`}
+          </button>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function tapS2Clue(id) {
+  if (s2Matched.has(id)) return;
+  s2SelClue = (s2SelClue === id) ? null : id;
+  checkS2Pair();
+}
+function tapS2Word(id) {
+  if (s2Matched.has(id)) return;
+  s2SelWord = (s2SelWord === id) ? null : id;
+  const w = DAYS[activeDay - 1].words[id];
+  if (w) playAudio(w.word);
+  checkS2Pair();
+}
+function checkS2Pair() {
+  if (s2SelClue !== null && s2SelWord !== null) {
+    if (s2SelClue === s2SelWord) {
+      s2Matched.add(s2SelClue);
+      s2SelClue = null;
+      s2SelWord = null;
+      if (s2Matched.size === 5) {
+        markStageDone(2);
+        return;
+      }
+      renderMain();
+    } else {
+      const cId = s2SelClue, wId = s2SelWord;
+      s2SelClue = null;
+      s2SelWord = null;
+      renderMain();
+      const ce = document.getElementById('s2c-' + cId);
+      const we = document.getElementById('s2w-' + wId);
+      if (ce) ce.classList.add('wrong');
+      if (we) we.classList.add('wrong');
+      setTimeout(() => {
+        if (ce) ce.classList.remove('wrong');
+        if (we) we.classList.remove('wrong');
+      }, 360);
+    }
+  } else {
+    renderMain();
+  }
+}
+
+// ==================== 渲染第 3 关：大号字母积木拼写 + 艾宾浩斯复习 ====================
+function maskCollocation(colloc, word) {
+  if (!colloc) return '';
+  const re = new RegExp(word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+  return colloc.replace(re, '________');
+}
+
+function renderStage3() {
+  const nextSt = nextUnfinishedStage();
+
+  if (s3Idx >= s3Queue.length) {
+    return `
+      <div class="card" style="text-align:center;">
+        <div class="badge badge-green">🧱 第 3 关通关</div>
+        <h3 style="margin:6px 0 8px;">今日新词 + 艾宾浩斯复习全部拼完啦！</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">本次共完成 ${s3Queue.length} 个词的积木拼写。</p>
+        <div class="btn-row">
+          <button class="btn btn-soft" onclick="initStage3();renderMain();">↺ 再练一遍</button>
+          <button class="btn btn-primary" onclick="selectStage(${nextSt === 'summary' ? "'summary'" : nextSt})">
+            ${nextSt === 'summary' ? '查看战绩打卡卡 →' : `去挑战 ${stageLabel(nextSt)} →`}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  const item = s3Queue[s3Idx];
+  const full = isPuzzleFull(s3Obj);
+  const badgeCls = item.isReview ? 'badge-amber' : 'badge-green';
+  const collocDisplay = item.collocation
+    ? (s3Obj.submitted ? item.collocation : maskCollocation(item.collocation, item.word))
+    : '';
+
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span class="badge ${badgeCls}" style="margin:0;">${item.reviewReason}${item.isReview ? ' · 含干扰字母' : ''}</span>
+        <span style="font-size:12px;font-weight:800;color:var(--muted);">第 ${s3Idx + 1} / ${s3Queue.length} 题</span>
+      </div>
+
+      <div class="ox-box" style="margin-top:8px;">
+        <div class="ox-label">看英英释义拼写 (${item.pos})</div>
+        <div class="ox-text">${item.oxDef}</div>
+        ${collocDisplay ? `<div class="colloc-sub" style="margin-top:6px;">搭配提示：${collocDisplay}</div>` : ''}
+      </div>
+
+      <div class="audio-row">
+        <button class="btn-audio" onclick="playAudio('${item.word.replace(/'/g, "\\'")}', 'UK')">🇬🇧 听英音</button>
+        <button class="btn-audio us" onclick="playAudio('${item.word.replace(/'/g, "\\'")}', 'US')">🇺🇸 听美音</button>
+      </div>
+
+      ${renderSlotsHTML(s3Obj, 's3TapSlot')}
+      ${renderTilesHTML(s3Obj, 's3TapTile')}
+
+      ${s3Obj.submitted ? (
+        s3Obj.isCorrect
+          ? `<div class="feedback-box feedback-ok">
+               🎉 拼对啦！<strong>${item.word}</strong>（${item.zh}）
+               <div style="margin-top:4px;font-weight:600;">💡 ${item.tip}</div>
+             </div>`
+          : `<div class="feedback-box feedback-bad">
+               还没完全对哦～正确拼写是：<strong>${item.word}</strong>（${item.zh}）
+               <div style="margin-top:4px;font-weight:600;">💡 ${item.tip}（已自动收入 🎒 顽固词口袋）</div>
+             </div>`
+      ) : ''}
+
+      <div class="btn-row">
+        ${!s3Obj.submitted
+          ? `<button class="btn btn-soft" onclick="clearPuzzle(s3Obj);renderMain();">清空重排</button>
+             <button class="btn btn-primary" ${full ? '' : 'disabled style="opacity:0.45;"'} onclick="submitS3()">提交检查 ✓</button>`
+          : (s3Obj.isCorrect
+              ? `<button class="btn btn-primary" onclick="nextS3()">${s3Idx + 1 < s3Queue.length ? '下一题 →' : '完成第 3 关 ✓'}</button>`
+              : `<button class="btn btn-amber" onclick="retryS3()">↺ 再拼一遍巩固</button>
+                 <button class="btn btn-soft" onclick="nextS3()">先看下一题 →</button>`
+            )
+        }
+      </div>
+    </div>
+  `;
+}
+
+function s3TapTile(id) { tapTile(s3Obj, id); renderMain(); }
+function s3TapSlot(idx) { tapSlot(s3Obj, idx); renderMain(); }
+function submitS3() {
+  const item = s3Queue[s3Idx];
+  const ok = evaluatePuzzle(s3Obj);
+  const ds = getDayState(activeDay);
+  if (s3Obj.firstAttempt) {
+    ds.totalSpell = (ds.totalSpell || 0) + 1;
+    if (ok) ds.firstTryOk = (ds.firstTryOk || 0) + 1;
+    s3Obj.firstAttempt = false;
+    saveState();
+  }
+  if (!ok) {
+    addStubborn(item.word);
+  }
+  playAudio(item.word);
+  renderMain();
+}
+function retryS3() {
+  clearPuzzle(s3Obj);
+  renderMain();
+}
+function nextS3() {
+  s3Idx++;
+  if (s3Idx >= s3Queue.length) {
+    markStageDone(3);
+  } else {
+    buildS3Puzzle();
+    renderMain();
+  }
+}
+
+// ==================== 渲染第 4 关：每日 1 分钟听力彩蛋 ====================
+function renderStage4() {
+  const b = DAYS[activeDay - 1].bonus;
+  const nextSt = nextUnfinishedStage();
+  const isNumMode = b.type === 'number' || b.type === 'ordinal';
+
+  if (isNumMode) {
+    const currentVal = s4Obj.digits + (b.type === 'ordinal' ? s4Obj.suffix : '');
+    const canSubmit = b.type === 'ordinal'
+      ? (s4Obj.digits.length > 0 && s4Obj.suffix.length > 0)
+      : (s4Obj.digits.length > 0);
+    let dispCls = 'num-display';
+    if (!currentVal) dispCls += ' empty';
+    if (s4Obj.submitted) dispCls += s4Obj.isCorrect ? ' ok' : ' bad';
+
+    const hintText = b.type === 'number'
+      ? '💡 提示：听清英文数字，直接点下方数字键盘输入（考场也是直接写阿拉伯数字）。'
+      : '💡 提示：先点数字，再点后缀（st / nd / rd / th），例如 2-1-st → 21st。';
+
+    return `
+      <div class="card">
+        <div class="badge badge-amber">🎁 第 4 关 · 1 分钟听力彩蛋 · 听音写数字</div>
+        <div style="font-size:15px;font-weight:800;margin-bottom:8px;">${b.label}</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${hintText}</div>
+
+        <div class="audio-row">
+          <button class="btn-audio" onclick="playAudio('${b.speakWord.replace(/'/g, "\\'")}')">🔊 正常播报 (${state.accent})</button>
+          <button class="btn-audio us" onclick="playS4SlowAudio()">🐢 慢速再听一遍</button>
+          <button class="btn-audio" style="border-color:#e5e7eb;background:#f3f4f6;color:#374151;" onclick="triggerS4Flash()">👀 闪看 2 秒英文</button>
+        </div>
+
+        ${s4ShowFlash ? `<div class="flash-banner" style="font-size:18px;letter-spacing:1px;">${b.englishWords}</div>` : ''}
+
+        <div class="${dispCls}">${currentVal || (b.type === 'ordinal' ? '请点数字 + 后缀（如 21st）' : '请点击下方数字输入')}</div>
+
+        <div class="numpad-grid">
+          ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="num-key" onclick="s4TapDigit('${n}')">${n}</button>`).join('')}
+          <button class="num-key fn" onclick="s4ClearNum()">清空</button>
+          <button class="num-key" onclick="s4TapDigit('0')">0</button>
+          <button class="num-key fn" onclick="s4Backspace()">⌫ 退格</button>
+        </div>
+
+        ${b.type === 'ordinal' ? `
+          <div class="suffix-row">
+            ${['st', 'nd', 'rd', 'th'].map(suf => `
+              <button class="suffix-key ${s4Obj.suffix === suf ? 'selected' : ''}" onclick="s4TapSuffix('${suf}')">${suf}</button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${s4Obj.submitted ? (
+          s4Obj.isCorrect
+            ? `<div class="feedback-box feedback-ok">
+                 🎉 彩蛋通关！<strong>${b.digitAnswer}</strong>（${b.englishWords}）听得一字不差！
+                 <div style="margin-top:4px;font-weight:600;">💡 ${b.tip}</div>
+               </div>`
+            : `<div class="feedback-box feedback-bad">
+                 差一点点！正确答案是：<strong>${b.digitAnswer}</strong>（${b.englishWords}）
+                 <div style="margin-top:4px;font-weight:600;">💡 ${b.tip}</div>
+               </div>`
+        ) : ''}
+
+        <div class="btn-row">
+          ${!s4Obj.submitted
+            ? `<button class="btn btn-primary" ${canSubmit ? '' : 'disabled style="opacity:0.45;"'} onclick="submitS4()">提交彩蛋 ✓</button>`
+            : (s4Obj.isCorrect
+                ? `<button class="btn btn-primary" onclick="finishS4()">
+                     ${nextSt === 'summary' ? '生成今日战绩打卡卡 →' : `第 4 关完成！去 ${stageLabel(nextSt)} →`}
+                   </button>`
+                : `<button class="btn btn-amber" onclick="s4ClearNum()">↺ 再听再试一次</button>`
+              )
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  const full = isPuzzleFull(s4Obj);
+  const capHint = '⚠️ 注意：人名和姓氏的第一个字母必须大写！';
+
+  return `
+    <div class="card">
+      <div class="badge badge-amber">🎁 第 4 关 · 1 分钟听力彩蛋 · 含干扰字母</div>
+      <div style="font-size:15px;font-weight:800;margin-bottom:8px;">${b.label}</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">${capHint}</div>
+
+      <div class="audio-row">
+        <button class="btn-audio" onclick="playAudio('${b.speakWord.replace(/'/g, "\\'")}')">🔊 正常播报 (${state.accent})</button>
+        <button class="btn-audio us" onclick="playS4SlowSpell()">🐢 慢速逐字母</button>
+        <button class="btn-audio" style="border-color:#e5e7eb;background:#f3f4f6;color:#374151;" onclick="triggerS4Flash()">👀 闪看 2 秒</button>
+      </div>
+
+      ${s4ShowFlash ? `<div class="flash-banner">${b.answer}</div>` : ''}
+
+      ${renderSlotsHTML(s4Obj, 's4TapSlot')}
+      ${renderTilesHTML(s4Obj, 's4TapTile')}
+
+      ${s4Obj.submitted ? (
+        s4Obj.isCorrect
+          ? `<div class="feedback-box feedback-ok">
+               🎉 彩蛋通关！<strong>${b.answer}</strong> 拼得一字不差！
+               <div style="margin-top:4px;font-weight:600;">💡 ${b.tip}</div>
+             </div>`
+          : `<div class="feedback-box feedback-bad">
+               差一点点！正确拼写是：<strong>${b.answer}</strong>
+               <div style="margin-top:4px;font-weight:600;">💡 ${b.tip}</div>
+             </div>`
+      ) : ''}
+
+      <div class="btn-row">
+        ${!s4Obj.submitted
+          ? `<button class="btn btn-soft" onclick="clearPuzzle(s4Obj);renderMain();">清空重排</button>
+             <button class="btn btn-primary" ${full ? '' : 'disabled style="opacity:0.45;"'} onclick="submitS4()">提交彩蛋 ✓</button>`
+          : (s4Obj.isCorrect
+              ? `<button class="btn btn-primary" onclick="finishS4()">
+                   ${nextSt === 'summary' ? '生成今日战绩打卡卡 →' : `第 4 关完成！去 ${stageLabel(nextSt)} →`}
+                 </button>`
+              : `<button class="btn btn-amber" onclick="clearPuzzle(s4Obj);renderMain();">↺ 再拼一遍</button>`
+            )
+        }
+      </div>
+    </div>
+  `;
+}
+
+function s4TapTile(id) { tapTile(s4Obj, id); renderMain(); }
+function s4TapSlot(idx) { tapSlot(s4Obj, idx); renderMain(); }
+function s4TapDigit(d) {
+  if (s4Obj.submitted) return;
+  if (s4Obj.digits.length >= 4) return;
+  s4Obj.digits += d;
+  renderMain();
+}
+function s4TapSuffix(suf) {
+  if (s4Obj.submitted) return;
+  s4Obj.suffix = suf;
+  renderMain();
+}
+function s4Backspace() {
+  if (s4Obj.submitted) return;
+  if (s4Obj.suffix) s4Obj.suffix = '';
+  else if (s4Obj.digits.length > 0) s4Obj.digits = s4Obj.digits.slice(0, -1);
+  renderMain();
+}
+function s4ClearNum() {
+  s4Obj.digits = '';
+  s4Obj.suffix = '';
+  s4Obj.submitted = false;
+  s4Obj.isCorrect = false;
+  renderMain();
+}
+function playS4SlowAudio() {
+  const b = DAYS[activeDay - 1].bonus;
+  playAudio(b.speakWord, null, 0.72);
+}
+function playS4SlowSpell() {
+  const b = DAYS[activeDay - 1].bonus;
+  playSpellLetters(b.spellLetters, (idx) => {
+    s4Obj.highlightIdx = idx;
+    renderMain();
+  });
+}
+function triggerS4Flash() {
+  if (s4FlashTimer) clearTimeout(s4FlashTimer);
+  s4ShowFlash = true;
+  renderMain();
+  s4FlashTimer = setTimeout(() => {
+    s4ShowFlash = false;
+    renderMain();
+  }, 2000);
+}
+function submitS4() {
+  let ok = false;
+  if (s4Obj.mode === 'number' || s4Obj.mode === 'ordinal') {
+    const val = s4Obj.digits + (s4Obj.mode === 'ordinal' ? s4Obj.suffix : '');
+    ok = val === s4Obj.target;
+    s4Obj.submitted = true;
+    s4Obj.isCorrect = ok;
+  } else {
+    ok = evaluatePuzzle(s4Obj);
+  }
+  if (ok) {
+    const ds = getDayState(activeDay);
+    const wasAll = isDayComplete(activeDay);
+    ds.s4 = true;
+    saveState();
+    renderNav();
+    renderStageBar();
+    if (!wasAll && isDayComplete(activeDay)) {
+      celebrateDay(activeDay);
+    }
+  }
+  renderMain();
+}
+function finishS4() {
+  const nextSt = nextUnfinishedStage();
+  if (nextSt === 'summary') {
+    activeStage = 'summary';
+    renderAll();
+  } else {
+    selectStage(nextSt);
+  }
+}
+
+// ==================== 战绩打卡卡 ====================
+function renderSummary() {
+  const d = DAYS[activeDay - 1];
+  const ds = getDayState(activeDay);
+  const acc = ds.totalSpell > 0 ? Math.round((ds.firstTryOk / ds.totalSpell) * 100) : 100;
+  const revCount = getReviewWordsForDay(activeDay).length;
+  const hasNext = activeDay < DAYS.length;
+
+  return `
+    <div class="summary-card">
+      <div style="font-size:44px;line-height:1;">🎉</div>
+      <div class="badge badge-green" style="margin-top:8px;">剑三 Flyers · Day ${d.day}「${d.theme}」全部 4 关通关</div>
+      <h2 style="margin:6px 0 4px;font-size:21px;color:#14532d;">今日闯关成功战绩卡</h2>
+      <p style="margin:0;font-size:13px;color:var(--muted);">截图发给老师或微信打卡吧！</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val">5 词</div>
+          <div class="stat-lbl">今日新词</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${acc}%</div>
+          <div class="stat-lbl">首拼准确率</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${revCount} 词</div>
+          <div class="stat-lbl">艾宾浩斯复习</div>
+        </div>
+      </div>
+
+      <div style="font-size:13px;font-weight:800;color:#92400e;margin-bottom:8px;">
+        🎁 听力彩蛋通关：${d.bonus.digitAnswer || d.bonus.answer} ✅
+      </div>
+
+      <div class="word-pills-summary">
+        ${d.words.map(w => `<span>${w.word}</span>`).join('')}
+      </div>
+
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn btn-amber" onclick="celebrateDay(activeDay)">🎉 再撒一次花</button>
+        <button class="btn btn-soft" onclick="selectStage(1)">📖 复习任意关卡</button>
+      </div>
+      ${hasNext ? `<button class="btn btn-primary" style="width:100%;" onclick="selectDay(${activeDay + 1})">去挑战下一天（Day ${activeDay + 1}） →</button>` : `<div class="badge badge-green">🏆 恭喜完成 Weeks 1–4 全部 140 词！</div>`}
+    </div>
+  `;
+}
+
+// ==================== 顽固词口袋 & 重置弹窗 ====================
+function openPocket() {
+  renderPocketList();
+  document.getElementById('pocketModal').classList.add('open');
+}
+function closePocket() {
+  document.getElementById('pocketModal').classList.remove('open');
+}
+function renderPocketList() {
+  const el = document.getElementById('pocketList');
+  if (state.stubborn.length === 0) {
+    el.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted);font-size:14px;">🎉 目前没有顽固词，继续保持！</div>`;
+    return;
+  }
+  el.innerHTML = state.stubborn.map(wStr => {
+    const f = findWordEntry(wStr);
+    const zh = f ? f.entry.zh : '';
+    return `<div class="pocket-item">
+      <div>
+        <strong style="font-size:16px;">${wStr}</strong>
+        <div style="font-size:12px;color:var(--muted);">${zh}</div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-audio" style="padding:5px 9px;font-size:12px;" onclick="playAudio('${wStr.replace(/'/g, "\\'")}', 'UK')">🇬🇧</button>
+        <button class="btn-audio us" style="padding:5px 9px;font-size:12px;" onclick="playAudio('${wStr.replace(/'/g, "\\'")}', 'US')">🇺🇸</button>
+        <button style="border:1px solid #86efac;background:#ecfdf5;color:#15803d;border-radius:10px;padding:5px 9px;font-size:12px;font-weight:800;cursor:pointer;" onclick="removeStubborn('${wStr.replace(/'/g, "\\'")}')">会了 ✓</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openResetModal() {
+  document.getElementById('resetModalTitle').textContent = `重置 Day ${activeDay} 的进度？`;
+  document.getElementById('resetModal').classList.add('open');
+}
+function closeResetModal() {
+  document.getElementById('resetModal').classList.remove('open');
+}
+function confirmResetDay() {
+  closeResetModal();
+  delete state.days[String(activeDay)];
+  saveState();
+  selectDay(activeDay);
+}
+
+// ==================== 总渲染 ====================
+function renderMain() {
+  const el = document.getElementById('mainStage');
+  if (activeStage === 1) el.innerHTML = renderStage1();
+  else if (activeStage === 2) el.innerHTML = renderStage2();
+  else if (activeStage === 3) el.innerHTML = renderStage3();
+  else if (activeStage === 4) el.innerHTML = renderStage4();
+  else el.innerHTML = renderSummary();
+}
+
+function renderAll() {
+  renderTopControls();
+  renderNav();
+  renderStageBar();
+  renderMain();
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices();
+}
+
+for (let i = 1; i <= DAYS.length; i++) {
+  if (!isDayComplete(i)) { activeDay = i; activeWeek = Math.ceil(i / 7); break; }
+}
+initStage2();
+initStage3();
+initStage4();
+renderAll();
+</script>
+</body>
+</html>
